@@ -27,15 +27,52 @@ const EXPERIENCE = [
     ],
   },
   {
+    period: 'Present',
+    location: 'Cambridge, MA, USA',
+    now: true,
+    role: 'AI Engineer & Research Assistant',
+    company: 'MIT',
+    type: 'Research',
+    bullets: [
+      'Working with Prof. Klaus-Jürgen Bathe.',
+      "Building deep learning models that predict how dams respond to earthquakes, so engineers don't have to run slow full simulations.",
+    ],
+  },
+  {
+    period: 'Present',
+    location: 'Cambridge, MA, USA',
+    now: true,
+    role: 'AI Engineer & Research Assistant',
+    company: 'Harvard University, Department of Statistics',
+    type: 'Research',
+    bullets: [
+      'Working with Prof. Zheng Tracy Ke on ProofTrace, research on detecting AI involvement in mathematical proofs.',
+      'Building the project website, with interactive examples that show how a proof is structured.',
+    ],
+  },
+  {
+    period: 'Present',
+    location: 'London, UK',
+    now: true,
+    role: 'AI Engineer & Research Assistant',
+    company: 'Imperial College London, Department of Brain Sciences',
+    type: 'Research',
+    bullets: [
+      'Working with Dr. Filippo Corponi and Giona Calcinari.',
+      "We're building a mental health AI venture.",
+    ],
+  },
+  {
     period: 'Nov 2026 – Present',
     location: 'Philadelphia, USA',
     now: true,
-    role: 'AI & ML Engineer',
-    company: 'The Wharton School, UPenn',
+    role: 'AI Engineer & Research Assistant',
+    company: 'The Wharton School, University of Pennsylvania',
+    companyUrl: 'https://cot.llc',
     type: 'Research',
     bullets: [
-      'Extracting the true chain of thought from large language models with Prof. Chaojun Wang, testing a published method on open-weight models like DeepSeek.',
-      "Verifying authenticity with the paper's token-count check.",
+      'Working with Prof. Chaojun Wang and Soomin Lee.',
+      'We study how AI models reason step by step (chain of thought) and how AI agents can collude. Our research work is at cot.llc.',
     ],
   },
   {
@@ -377,7 +414,7 @@ export default function Home() {
             </div>
             <div className="hero-text">
               <h1 className="hero-name">Nahom Teklay</h1>
-              <p className="hero-role">2x Founder | Data Scientist</p>
+              <p className="hero-role">2x Founder | Data Scientist | MIT | Harvard | Imperial | Wharton | NYU</p>
               <p className="hero-bio">
                 Experienced in <strong>ML pipelines</strong>, mobile development, and cloud deployment,
                 building production systems across healthcare, fintech, and enterprise software.
