@@ -72,7 +72,7 @@ const EXPERIENCE = [
     type: 'Research',
     bullets: [
       'Working with Prof. Chaojun Wang and Soomin Lee.',
-      'We study how AI models reason step by step (chain of thought) and how AI agents can collude. Our research work is at cot.llc.',
+      <>We study how AI models reason step by step (chain of thought) and how AI agents can collude. Our research work is at <a href="https://cot.llc" target="_blank" rel="noopener" className="exp-link">cot.llc</a>.</>,
     ],
   },
   {

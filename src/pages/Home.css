@@ -308,6 +308,13 @@ a.exp-co:hover { text-decoration: underline; text-underline-offset: 2px; }
   list-style: none;
 }
 
+.exp-link {
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .exp-ul li::before {
   content: '–';
   position: absolute;
