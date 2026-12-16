@@ -27,7 +27,7 @@ const EXPERIENCE = [
     ],
   },
   {
-    period: 'Present',
+    period: 'Nov 2026 – Present',
     location: 'Cambridge, MA, USA',
     now: true,
     role: 'AI Engineer & Research Assistant',
@@ -39,7 +39,7 @@ const EXPERIENCE = [
     ],
   },
   {
-    period: 'Present',
+    period: 'Nov 2026 – Present',
     location: 'Cambridge, MA, USA',
     now: true,
     role: 'AI Engineer & Research Assistant',
@@ -51,7 +51,7 @@ const EXPERIENCE = [
     ],
   },
   {
-    period: 'Present',
+    period: 'Nov 2026 – Present',
     location: 'London, UK',
     now: true,
     role: 'AI Engineer & Research Assistant',
