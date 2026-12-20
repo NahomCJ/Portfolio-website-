@@ -5,3 +5,7 @@ dist/
 out/
 marcus-reel/audio/*.wav
 marcus-reel-*.mp4
+marcus-reel/assets/seq/
+marcus-reel/assets/ui/*/
+marcus-reel/audio/vo/
+marcus-reel/audio/src/

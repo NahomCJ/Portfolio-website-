@@ -237,7 +237,7 @@ export const TS = (u) => GRID.offset + u * GRID.period;   // beats -> seconds
 // anything else that must not be averaged away by the sub-frame samples.
 // samples may be a number or a function of t (fewer sub-frames where nothing moves fast or a shot
 // is expensive, e.g. a raymarched 3-D scene).
-export async function film({ draw, init, post, fonts = [], images = {}, hits = [], samples = 16, shutter = 0.5 }) {
+export async function film({ draw, init, post, prepare, fonts = [], images = {}, hits = [], samples = 16, shutter = 0.5 }) {
   const canvas = document.getElementById('film');
   canvas.width = W; canvas.height = H;
   if (RENDER) document.body.classList.add('render');
@@ -280,8 +280,11 @@ export async function film({ draw, init, post, fonts = [], images = {}, hits = [
     post(mctx, U(t0), t0, IMG);
     mctx.restore();
   };
-  window.seek = (t) => {
+  // prepare(t0, t1) may load what frames t0..t1 need (image sequences); seek awaits it, and
+  // render.mjs awaits seek, so a frame never paints before its pixels are decoded.
+  window.seek = async (t) => {
     const t0 = t + 0.5 / fps;
+    if (prepare) await prepare(t0, t0 + shutter / fps);
     const n = typeof samples === 'function' ? samples(t0) : samples;
     if (!blur || n <= 1) { frame(mctx, t0); runPost(t0); return; }
     for (let k = 0; k < n; k++) {
