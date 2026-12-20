@@ -4,3 +4,4 @@ dist/
 .DS_Store
 out/
 marcus-reel/audio/*.wav
+marcus-reel-*.mp4
