@@ -11,7 +11,7 @@ import './Home.css';
 const EXPERIENCE = [
   {
     period: 'Oct 2026 – Present',
-    location: 'New York, USA',
+    location: 'Warsaw, Poland',
     now: true,
     role: 'Co-Founder & CEO',
     company: 'Marcus',
@@ -31,7 +31,7 @@ const EXPERIENCE = [
     location: 'Cambridge, MA, USA',
     now: true,
     role: 'AI Engineer & Research Assistant',
-    company: 'MIT',
+    company: 'MIT, Department of Mechanical Engineering',
     type: 'Research',
     bullets: [
       'Working with Prof. Klaus-Jürgen Bathe.',
@@ -76,18 +76,17 @@ const EXPERIENCE = [
     ],
   },
   {
-    period: 'Jun 2026 – Present',
-    location: 'San Francisco Bay Area',
-    now: true,
+    period: 'Dec 2025 – Aug 2026',
+    location: 'Warsaw, Poland',
     role: 'Founder & CEO',
     company: 'Chronos',
     companyUrl: 'https://chronos-sf.com',
     type: 'Full-time',
     bullets: [
-      'Building an AI Banking & Trading App for Gen Z.',
-      'Building an AI Fintech Super App: core banking, AI-Financier, BNPL, and Crypto & NFT marketplace with a live operation system.',
-      'Personally driving AI/ML model training & fine-tuning, 30% of the Flutter mobile app, and business & marketing strategy.',
-      'Leading a team of 7 engineers and designers.',
+      'Built an AI Banking & Trading App for Gen Z.',
+      'Built an AI Fintech Super App: core banking, AI-Financier, BNPL, and Crypto & NFT marketplace with a live operation system.',
+      'Personally drove AI/ML model training & fine-tuning, 30% of the Flutter mobile app, and business & marketing strategy.',
+      'Led a team of 7 engineers and designers.',
       'Co-founding team from MIT, Columbia, UCLA, Johns Hopkins University, UCSB, PayPal, Amazon, AWS, Western Alliance Bank, Stanford AI Lab, Walmart, Hackathon Tiers, Andreessen Horowitz (a16z), and Afore Capital.',
     ],
   },
@@ -579,8 +578,8 @@ export default function Home() {
               Open to engineering roles, collaborations, and anything at the intersection of
               AI, data, and mobile development.
             </p>
-            <a href="mailto:nahom@chronos-sf.com" className="btn btn-white btn-lg">
-              <IconMail /> nahom@chronos-sf.com
+            <a href="mailto:nahom@getmarcus.ai" className="btn btn-white btn-lg">
+              <IconMail /> nahom@getmarcus.ai
             </a>
             <div className="contact-links">
               <a
