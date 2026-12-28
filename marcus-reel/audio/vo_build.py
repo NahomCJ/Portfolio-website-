@@ -3,14 +3,15 @@
 import json, numpy as np, soundfile as sf
 from scipy.signal import resample_poly
 G = json.load(open('beats.json')); P, O = G['period'], G['offset']; DUR = 48.0; SR = 48000
+VOICE = 'ash'   # ElevenLabs 'Ash - Calm & Magnetic Narrative' (VU16byTywsWv5JpI8rbc, eleven_v4); 'am_adam' = the earlier Kokoro take
 LINES = [  # (beat of speech onset, file, text)
   (1, 'L01', 'Every business has something worth seeing.'),
   (10, 'L02', 'But getting seen takes a brand, content, ads, and someone chasing every lead.'),
   (21, 'L03a', "That's a whole team."),
-  (25.25, 'L03b', "Most can't afford one."),
+  (25.7, 'L03b', "Most can't afford one."),
   (32.3, 'L04', 'Marcus, for Marketing.'),
   (38, 'L05', 'Drop in your website.'),
-  (41.1, 'L06', 'Marcus goes through your site, and grabs everything about your brand.'),
+  (41.1, 'L06', 'Marcus picks up your look, your voice, and your customers.'),
   (48, 'L07', 'Makes your UGC ads, and your launch film.'),
   (56, 'L08', 'Posts everywhere your customers are.'),
   (63, 'L09', 'Runs your ads, and keeps the winners.'),
@@ -21,7 +22,7 @@ LINES = [  # (beat of speech onset, file, text)
 ]
 out = np.zeros(int(DUR * SR)); meta = []
 for u, f, txt in LINES:
-    x, sr = sf.read(f'audio/vo/am_adam_{f}.wav'); x = resample_poly(x, SR, sr)
+    x, sr = sf.read(f'audio/vo/{VOICE}_{f}.wav'); x = resample_poly(x, SR, sr)
     env = np.abs(x); thr = env.max() * 0.03
     on = int(np.argmax(env > thr)); off = len(x) - int(np.argmax(env[::-1] > thr))
     x = x[max(0, on - int(0.01 * SR)):off + int(0.15 * SR)]

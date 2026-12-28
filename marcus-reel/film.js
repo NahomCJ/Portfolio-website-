@@ -21,7 +21,7 @@ const STAGES = [[0, [38, 20, 92]], [32, [110, 31, 214]], [40.7, [24, 140, 72]], 
 let STAGE = [0, 0, 0];
 function stageAt(u) { if (THEME !== 'color') return [0, 0, 0]; let c = STAGES[0][1]; for (const [a, rgb] of STAGES) if (u >= a) c = rgb; return c; }
 const rgba = (a) => `rgba(${STAGE[0]},${STAGE[1]},${STAGE[2]},${a})`;
-const VO = [[1, 4.8, "Every business has something worth seeing."], [10, 19.37, "But getting seen takes a brand, content, ads, and someone chasing every lead."], [21, 22.99, "That's a whole team."], [25.25, 27.82, "Most can't afford one."], [32.3, 34.74, "Marcus, for Marketing."], [38, 40.19, "Drop in your website."], [41.1, 47.77, "Marcus goes through your site, and grabs everything about your brand."], [48, 52.96, "Makes your UGC ads, and your launch film."], [56, 59.41, "Posts everywhere your customers are."], [63, 66.56, "Runs your ads, and keeps the winners."], [70, 77.33, "Finds you new customers. Their number, email, site, and what to pitch."], [80, 84.38, "And keeps it all running, on autopilot."], [88.4, 89.67, "Marcus."], [91.1, 93.31, "Marketing, handled."]];
+const VO = [[1, 5.42, "Every business has something worth seeing."], [10, 20.06, "But getting seen takes a brand, content, ads, and someone chasing every lead."], [21, 23.65, "That's a whole team."], [25.7, 28.4, "Most can't afford one."], [32.3, 35.53, "Marcus, for Marketing."], [38, 40.06, "Drop in your website."], [41.1, 47.89, "Marcus picks up your look, your voice, and your customers."], [48, 53.35, "Makes your UGC ads, and your launch film."], [56, 60.15, "Posts everywhere your customers are."], [63, 67.95, "Runs your ads, and keeps the winners."], [70, 79.01, "Finds you new customers. Their number, email, site, and what to pitch."], [80, 84.36, "And keeps it all running, on autopilot."], [88.4, 89.52, "Marcus."], [91.1, 93.77, "Marketing, handled."]];
 
 // ---------------------------------------------------------------- image sequences (lazy, LRU)
 const SEQ = {
@@ -75,8 +75,8 @@ const SHOTS = [
   [14.6, 15.6, 'full', { seq: 'k_chart' }],
   [15.6, 17.5, 'full', { seq: 'k_shake' }],
   ...FACES.map(([s, fy], i) => [17.5 + i * 0.5, 18 + i * 0.5, 'full', { seq: s, fy }]),   // ref 2's 0.25 s portrait run
-  [21.5, 25.2, 'full', { seq: 'k_team' }],          // "That's a whole team."
-  [25.2, 28.5, 'full', { seq: 'w_alone', bw: true, push: 1.18 }],                  // "Most can't afford one."
+  [21.5, 25.6, 'full', { seq: 'k_team' }],          // "That's a whole team."
+  [25.6, 28.5, 'full', { seq: 'w_alone', bw: true, push: 1.18 }],                  // "Most can't afford one."
   [28.5, 32, 'until', {}],
   // ── the drop: colour, and the real product
   [32, 36, 'logo', {}],                                       // "Marcus, for Marketing."
@@ -88,7 +88,7 @@ const SHOTS = [
     cursor: { from: [800, 190], to: 'send', t: [39.5, 40.3], click: 40.4 },
   }],
   [40.7, 42.5, 'ui', { ui: 'thinking', fit: 1.25, f: (u) => between(u, 40.7, 42.4, 1, 11), focus: () => [520, 430] }],
-  [42.5, 43.5, 'ui', { ui: 'palette', fit: 1.45, push: 0.1, focus: () => [560, 58] }],          // "...grabs everything about your brand."
+  [42.5, 43.5, 'ui', { ui: 'palette', fit: 1.45, push: 0.1, focus: () => [560, 58] }],          // "Marcus picks up your look, your voice, and your customers."
   [43.5, 46.2, 'full', { seq: 'v_fz_duo', off: 60, word: 'brand.' }],
   [46.2, 48, 'ui', { ui: 'boards', fit: 1.4, push: 0.12, focus: (u) => [M.kf(u, [[46.2, 640], [48, 800]]), 165] }],
   [48, 49, 'ui', { ui: 'ugc', fit: 1.5, push: 0.1, focus: () => [520, 210] }],   // "Makes your UGC ads,"
@@ -132,7 +132,7 @@ const SHOTS = [
 ];
 const POPS = [48, 63, 70, 80];      // ref 1: a full-frame colour hit for two frames at the top of a section
 const HITS = [
-  ...[2, 3.5, 5, 7, 10, 12.2, 13.5, 14.6, 15.6, 21.5, 25.2].map((u) => [u, 'bw cut', 'click']),
+  ...[2, 3.5, 5, 7, 10, 12.2, 13.5, 14.6, 15.6, 21.5, 25.6].map((u) => [u, 'bw cut', 'click']),
   ...FACES.map((_, i) => [17.5 + i * 0.5, 'face', 'click']),
   [30.5, 'swell', 'swell'], [32, 'drop', 'impact'],
   [36.15, 'type prompt', 'type', { len: 0.7, n: 14 }], [37.8, 'type url', 'type', { len: 0.75, n: 12 }], [40.4, 'send', 'click'],
