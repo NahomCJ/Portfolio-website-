@@ -118,7 +118,7 @@ const SHOTS = [
   [82.6, 83.5, 'full', { seq: 'v_smile' }],
   [83.5, 86.5, 'ui', { ui: 'auto', fit: 2.4, f: (u) => (u < 84.5 ? 0 : between(u, 84.5, 85, 1, 6)), focus: (u) => [M.kf(u, [[83.5, 940], [84.7, 1010]]), 35],
     cursor: { from: [900, 140], to: 'switch', t: [83.7, 84.4], click: 84.5 } }],
-  ...[0, 1, 2].map((i) => [86.5 + i * 0.5, 87 + i * 0.5, 'flash', { seq: `m_${[0, 2, 6][i]}` }]),
+  ...[0, 1, 2].map((i) => [86.5 + i * 0.5, 87 + i * 0.5, 'flash', { seq: ['m_0', 'm_2', 'w_shop'][i] }]),
   [88, 100, 'end', {}],
 ];
 const POPS = [48, 63, 70, 80];      // ref 1: a full-frame colour hit for two frames at the top of a section
