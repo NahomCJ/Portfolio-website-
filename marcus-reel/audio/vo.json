@@ -11,8 +11,13 @@
  },
  {
   "u": 21,
-  "u1": 25.8,
-  "text": "That's a whole team. Most can't afford one."
+  "u1": 22.99,
+  "text": "That's a whole team."
+ },
+ {
+  "u": 25.25,
+  "u1": 27.82,
+  "text": "Most can't afford one."
  },
  {
   "u": 32.3,
@@ -60,8 +65,8 @@
   "text": "Marcus."
  },
  {
-  "u": 90.1,
-  "u1": 92.31,
+  "u": 92.1,
+  "u1": 94.31,
   "text": "Marketing, handled."
  }
 ]

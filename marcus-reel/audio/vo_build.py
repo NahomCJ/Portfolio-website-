@@ -6,7 +6,8 @@ G = json.load(open('beats.json')); P, O = G['period'], G['offset']; DUR = 48.0; 
 LINES = [  # (beat of speech onset, file, text)
   (1, 'L01', 'Every business has something worth seeing.'),
   (10, 'L02', 'But getting seen takes a brand, content, ads, and someone chasing every lead.'),
-  (21, 'L03', "That's a whole team. Most can't afford one."),
+  (21, 'L03a', "That's a whole team."),
+  (25.25, 'L03b', "Most can't afford one."),
   (32.3, 'L04', 'Marcus, for Marketing.'),
   (38, 'L05', 'Drop in your website.'),
   (41.1, 'L06', 'Marcus goes through your site, and grabs everything about your brand.'),
@@ -16,7 +17,7 @@ LINES = [  # (beat of speech onset, file, text)
   (70, 'L10', 'Finds you new customers. Their number, email, site, and what to pitch.'),
   (80, 'L11', 'And keeps it all running, on autopilot.'),
   (88.4, 'L12a', 'Marcus.'),
-  (90.1, 'L12b', 'Marketing, handled.'),
+  (92.1, 'L12b', 'Marketing, handled.'),
 ]
 out = np.zeros(int(DUR * SR)); meta = []
 for u, f, txt in LINES:

@@ -21,7 +21,7 @@ const STAGES = [[0, [38, 20, 92]], [32, [110, 31, 214]], [40.7, [24, 140, 72]], 
 let STAGE = [0, 0, 0];
 function stageAt(u) { if (THEME !== 'color') return [0, 0, 0]; let c = STAGES[0][1]; for (const [a, rgb] of STAGES) if (u >= a) c = rgb; return c; }
 const rgba = (a) => `rgba(${STAGE[0]},${STAGE[1]},${STAGE[2]},${a})`;
-const VO = [[1, 4.8, "Every business has something worth seeing."], [10, 19.37, "But getting seen takes a brand, content, ads, and someone chasing every lead."], [21, 25.8, "That's a whole team. Most can't afford one."], [32.3, 34.74, "Marcus, for Marketing."], [38, 40.19, "Drop in your website."], [41.1, 47.77, "Marcus goes through your site, and grabs everything about your brand."], [48, 52.96, "Makes your UGC ads, and your launch film."], [56, 59.41, "Posts everywhere your customers are."], [63, 66.56, "Runs your ads, and keeps the winners."], [70, 77.33, "Finds you new customers. Their number, email, site, and what to pitch."], [80, 84.38, "And keeps it all running, on autopilot."], [88.4, 89.67, "Marcus."], [90.1, 92.31, "Marketing, handled."]];
+const VO = [[1, 4.8, "Every business has something worth seeing."], [10, 19.37, "But getting seen takes a brand, content, ads, and someone chasing every lead."], [21, 22.99, "That's a whole team."], [25.25, 27.82, "Most can't afford one."], [32.3, 34.74, "Marcus, for Marketing."], [38, 40.19, "Drop in your website."], [41.1, 47.77, "Marcus goes through your site, and grabs everything about your brand."], [48, 52.96, "Makes your UGC ads, and your launch film."], [56, 59.41, "Posts everywhere your customers are."], [63, 66.56, "Runs your ads, and keeps the winners."], [70, 77.33, "Finds you new customers. Their number, email, site, and what to pitch."], [80, 84.38, "And keeps it all running, on autopilot."], [88.4, 89.67, "Marcus."], [92.1, 94.31, "Marketing, handled."]];
 
 // ---------------------------------------------------------------- image sequences (lazy, LRU)
 const SEQ = {
@@ -75,8 +75,8 @@ const SHOTS = [
   [14.6, 15.6, 'full', { seq: 'k_chart' }],
   [15.6, 17.5, 'full', { seq: 'k_shake' }],
   ...FACES.map(([s, fy], i) => [17.5 + i * 0.5, 18 + i * 0.5, 'full', { seq: s, fy }]),   // ref 2's 0.25 s portrait run
-  [21.5, 23.3, 'full', { seq: 'k_team' }],          // "That's a whole team."
-  [23.3, 28.5, 'full', { seq: 'w_alone', bw: true, push: 1.18 }],                  // "Most can't afford one."
+  [21.5, 25.2, 'full', { seq: 'k_team' }],          // "That's a whole team."
+  [25.2, 28.5, 'full', { seq: 'w_alone', bw: true, push: 1.18 }],                  // "Most can't afford one."
   [28.5, 32, 'until', {}],
   // ── the drop: colour, and the real product
   [32, 36, 'logo', {}],                                       // "Marcus, for Marketing."
@@ -132,7 +132,7 @@ const SHOTS = [
 ];
 const POPS = [48, 63, 70, 80];      // ref 1: a full-frame colour hit for two frames at the top of a section
 const HITS = [
-  ...[2, 3.5, 5, 7, 10, 12.2, 13.5, 14.6, 15.6, 21.5, 23.3].map((u) => [u, 'bw cut', 'click']),
+  ...[2, 3.5, 5, 7, 10, 12.2, 13.5, 14.6, 15.6, 21.5, 25.2].map((u) => [u, 'bw cut', 'click']),
   ...FACES.map((_, i) => [17.5 + i * 0.5, 'face', 'click']),
   [30.5, 'swell', 'swell'], [32, 'drop', 'impact'],
   [36.15, 'type prompt', 'type', { len: 0.7, n: 14 }], [37.8, 'type url', 'type', { len: 0.75, n: 12 }], [40.4, 'send', 'click'],
@@ -280,19 +280,19 @@ function shotFlash(ctx, u, [u0, u1], a) {
 }
 // end (ref 2): each line alone, small, centred — the name, the promise, the address, the mark
 function shotEnd(ctx, u, [u0], a, IMG) {
-  const out = 1 - prog(u, 96.3, 97.3);
+  const out = 1 - prog(u, 96.7, 97.45);
   const card = (t0, t1, draw) => { if (u < t0 || u >= t1) return; const k = springU(u, t0, SPRING.gentle); ctx.save(); ctx.globalAlpha = clamp(k * 1.3) * out; draw(k); ctx.restore(); };
-  card(88, 90, (k) => { const mw = W * 0.13, mh = mw * IMG.mark.height / IMG.mark.width, s = lerp(1.12, 1, k);
+  card(88, 92, (k) => { const mw = W * 0.13, mh = mw * IMG.mark.height / IMG.mark.width, s = lerp(1.12, 1, k);
     ctx.translate(W / 2, H * 0.42); ctx.scale(s, s); ctx.drawImage(IMG.mark, -mw / 2, -mh / 2, mw, mh);
     const t = springU(u, 88.35, SPRING.snappy); ctx.globalAlpha *= clamp(t); text(ctx, 'Marcus', 0, mh / 2 + 100 + (1 - t) * 14, font(92, 700, D), '#fff', 'center', -2); });
-  card(90, 93.3, () => {
-    const line = 'Marketing, handled.', n = Math.round(line.length * clamp((u - 90.05) / 1.3)), f = font(104, 700, D);
+  card(92, 94.7, () => {
+    const line = 'Marketing, handled.', n = Math.round(line.length * clamp((u - 92.15) / 1.3)), f = font(104, 700, D);
     const full = layout(ctx, line, f, -3).width, x = W / 2 - full / 2, y = H * 0.47;
     text(ctx, line.slice(0, Math.min(n, 11)), x, y, f, '#fff', 'left', -3);
     if (n > 11) text(ctx, line.slice(11, n), x + layout(ctx, 'Marketing, ', f, -3).width, y, f, THEME === 'color' ? '#D9C9FF' : VIOLET, 'left', -3);
   });
-  card(93.3, 95.4, () => text(ctx, 'getmarcus.ai', W / 2, H * 0.47, font(80, 650, D), '#fff', 'center', -2));
-  card(95.4, 100, (k) => { const mw = W * 0.075, mh = mw * IMG.mark.height / IMG.mark.width; ctx.drawImage(IMG.mark, W / 2 - mw / 2, H * 0.46 - mh / 2, mw, mh); });
+  card(94.7, 96.2, () => text(ctx, 'getmarcus.ai', W / 2, H * 0.47, font(80, 650, D), '#fff', 'center', -2));
+  card(96.2, 100, (k) => { const mw = W * 0.075, mh = mw * IMG.mark.height / IMG.mark.width; ctx.drawImage(IMG.mark, W / 2 - mw / 2, H * 0.46 - mh / 2, mw, mh); });
 }
 function shotBlack() {}
 
