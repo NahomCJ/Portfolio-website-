@@ -2,3 +2,12 @@ node_modules/
 dist/
 .env
 .DS_Store
+out/
+marcus-reel/audio/*.wav
+marcus-reel-*.mp4
+marcus-reel/assets/seq/
+marcus-reel/assets/ui/*/
+marcus-reel/audio/vo/
+marcus-reel/audio/src/
+marcus-reel/assets/pin/
+marcus-reel/assets/seq/v_*/
