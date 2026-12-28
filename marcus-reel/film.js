@@ -21,6 +21,7 @@ const SEQ = {
   k_beans: 66, k_serum: 66, k_flat: 36, k_set: 48, k_creator: 36, k_chart: 36, k_shake: 66, k_team: 66, k_alone: 108, k_typing: 36, k_phone: 36,
   c_brand: 48, c_cpg: 49, c_u1: 66, c_u2: 66, c_u3: 66, c_film: 66, c_posts: 66, c_run: 48, c_ads: 54, c_ads2: 54,
   c_leads: 90, c_car: 66, c_auto: 66,
+  p_own1: 1, p_own2: 1, p_own3: 1, p_own4: 1, p_own5: 1, p_own6: 1, p_own7: 1, p_own8: 1, p_own9: 1, p_roast: 1, p_roast2: 1, p_pour: 1, p_call: 1, p_barista: 1,   // stills (Pinterest)
   m_0: 11, m_1: 11, m_2: 10, m_3: 10, m_4: 10, m_5: 11, m_6: 11, m_7: 11,
 };
 for (const [k, m] of Object.entries(UIM)) SEQ[`u_${k}`] = m.frames;
@@ -34,6 +35,7 @@ function F(name, i) {
 }
 const src = (k) => {
   const [n, i] = k.split('/');
+  if (n.startsWith('p_')) return `assets/pin/${n}.jpg`;
   return n.startsWith('u_') ? `assets/ui/${n.slice(2)}/${String(i).padStart(3, '0')}.jpg` : `assets/seq/${n}/${String(Number(i) + 1).padStart(3, '0')}.jpg`;
 };
 async function load(keys) {
@@ -46,7 +48,7 @@ const fr = (u, u0, off = 0) => off + (u - u0) * M.GRID.period * 30;      // beat
 const between = (u, a, b, i0, i1) => lerp(i0, i1, prog(u, a, b));      // frame index ramp
 
 // ---------------------------------------------------------------- timeline [u0, u1, kind, args]
-const FACES = ['k_creator', 'c_u1', 'k_alone', 'c_u2', 'k_creator', 'c_u3', 'k_alone', 'c_u1'];
+const FACES = ['p_own1', 'p_own2', 'p_own4', 'p_own6', 'p_own8', 'p_own9', 'p_own3', 'p_own7'];
 const SHOTS = [
   // ── act 1 (B&W, the breakdown): "Every business has something worth seeing."
   [0, 2, 'full', { seq: 'k_beans', bw: true }],
@@ -57,11 +59,11 @@ const SHOTS = [
   [8.5, 10, 'black', {}],
   // "But getting seen takes a brand, content, ads, and someone chasing every lead."
   [10, 12.2, 'full', { seq: 'k_set', bw: true }],
-  [12.2, 13.5, 'obj', { seq: 'c_u2', bw: true, h: 0.9 }],
+  [12.2, 13.5, 'obj', { seq: 'p_barista', bw: true, h: 0.94, crisp: true }],
   [13.5, 14.6, 'obj', { seq: 'k_creator', bw: true, h: 0.9 }],
   [14.6, 15.6, 'box', { seq: 'k_chart', bw: true, w: 0.66 }],
   [15.6, 17.5, 'full', { seq: 'k_shake', bw: true }],
-  ...FACES.map((s, i) => [17.5 + i * 0.5, 18 + i * 0.5, 'box', { seq: s, bw: true, w: 0.58, off: 20 + i * 3 }]),   // ref 2's 0.25 s portrait run
+  ...FACES.map((s, i) => [17.5 + i * 0.5, 18 + i * 0.5, 'obj', { seq: s, bw: true, h: 0.94, crisp: true }]),   // ref 2's 0.25 s portrait run
   [21.5, 23.3, 'full', { seq: 'k_team', bw: true }],          // "That's a whole team."
   [23.3, 28.5, 'alone', { seq: 'k_alone' }],                  // "Most can't afford one."
   [28.5, 32, 'until', {}],
@@ -76,7 +78,7 @@ const SHOTS = [
   }],
   [40.7, 42.5, 'ui', { ui: 'thinking', fit: 1.25, f: (u) => between(u, 40.7, 42.4, 1, 11), focus: () => [520, 430] }],
   [42.5, 43.5, 'ui', { ui: 'palette', fit: 1.45, push: 0.1, focus: () => [560, 58] }],          // "Marcus learns your brand."
-  [43.5, 46.2, 'obj', { seq: 'c_brand', word: 'brand.', crisp: true }],
+  [43.5, 46.2, 'obj', { seq: 'p_roast', word: 'brand.', crisp: true }],
   [46.2, 48, 'ui', { ui: 'boards', fit: 1.4, push: 0.12, focus: (u) => [M.kf(u, [[46.2, 640], [48, 800]]), 165] }],
   [48, 49, 'ui', { ui: 'ugc', fit: 1.5, push: 0.1, focus: () => [520, 210] }],   // "Makes your UGC ads,"
   [49, 51.25, 'tri', { seqs: ['c_u1', 'c_u2', 'c_u3'], word: 'ugc ads.' }],
@@ -101,13 +103,13 @@ const SHOTS = [
     cursor: { from: [300, 260], to: 'find', t: [71.85, 72.2], click: 72.3 },
   }],
   [72.4, 73.4, 'ui', { ui: 'leadlist', fit: 1.5, f: (u) => (u < 72.85 ? between(u, 72.4, 72.85, 2, 8) : between(u, 72.85, 73.4, 9, 15)), focus: () => [470, 250] }],
-  [73.4, 76, 'ui', { ui: 'leadscroll', fit: 1.12, f: (u) => between(u, 73.4, 75.9, 0, 24), focus: () => [470, 205], push: 0.04 }],   // number · website · pitch
+  [73.4, 76, 'ui', { ui: 'leadscroll', fit: 1.05, f: (u) => between(u, 73.4, 75.9, 0, 24), focus: () => [455, 205], push: 0.04 }],   // number · website · pitch
   [76, 77.6, 'ui', { ui: 'leadstatus', fit: 1.3,                // mark one Interested, jot the call note
     f: (u) => (u < 76.35 ? 0 : u < 76.65 ? 1 : u < 76.75 ? 2 : between(u, 76.75, 77.5, 3, 26)),
     focus: (u) => [M.kf(u, [[76, 420], [76.5, 560], [77.5, 640]], E.inOutCubic), 67],
     cursor: { from: [560, 120], to: 'status', t: [76, 76.3], click: 76.35 },
     beam: (u) => (u > 76.75 && u < 77.55 ? [660 + 280 * clamp((u - 76.75) / 0.75), 87] : null) }],
-  [77.6, 80, 'full', { seq: 'c_leads', word: 'leads.', sub: 'number · website · what to pitch' }],
+  [77.6, 80, 'obj', { seq: 'p_call', word: 'leads.', sub: 'number · website · what to pitch', crisp: true }],
   // ── Autopilot: "And keeps it all running, on autopilot."
   [80, 81.6, 'full', { seq: 'c_car', word: 'autopilot.' }],
   [81.6, 82.6, 'ui', { ui: 'when', fit: 1.5, push: 0.1, focus: () => [300, 120] }],

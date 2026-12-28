@@ -282,9 +282,11 @@ export async function film({ draw, init, post, prepare, fonts = [], images = {},
   };
   // prepare(t0, t1) may load what frames t0..t1 need (image sequences); seek awaits it, and
   // render.mjs awaits seek, so a frame never paints before its pixels are decoded.
+  let seekId = 0;                       // a slower, older seek must never paint over a newer one
   window.seek = async (t) => {
-    const t0 = t + 0.5 / fps;
+    const id = ++seekId, t0 = t + 0.5 / fps;
     if (prepare) await prepare(t0, t0 + shutter / fps);
+    if (id !== seekId) return;
     const n = typeof samples === 'function' ? samples(t0) : samples;
     if (!blur || n <= 1) { frame(mctx, t0); runPost(t0); return; }
     for (let k = 0; k < n; k++) {
