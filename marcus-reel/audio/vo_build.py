@@ -7,7 +7,7 @@ LINES = [  # (beat of speech onset, file, text)
   (1, 'L01', 'Every business has something worth seeing.'),
   (10, 'L02', 'But getting seen takes a brand, content, ads, and someone chasing every lead.'),
   (21, 'L03', "That's a whole team. Most can't afford one."),
-  (32.3, 'L04', 'Introducing Marcus Marketing.'),
+  (32.3, 'L04', 'Now you have one. Marcus Marketing.'),
   (38, 'L05', 'Drop in your website.'),
   (42, 'L06', 'Marcus learns your brand.'),
   (48, 'L07', 'Makes your UGC ads, and your launch film.'),

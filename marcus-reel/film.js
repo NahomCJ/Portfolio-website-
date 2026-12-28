@@ -14,7 +14,7 @@ import UIM from './assets/ui/index.js';
 const { W, H, E, prog, lerp, clamp, springU, SPRING, font, layout, text, bump } = M;
 const D = 'Display', UI = 'UI';
 const VIOLET = '#A98BF5', DEEP = '#6E1FD6';
-const VO = [[1, 4.8, "Every business has something worth seeing."], [10, 19.37, "But getting seen takes a brand, content, ads, and someone chasing every lead."], [21, 25.8, "That's a whole team. Most can't afford one."], [32.3, 35.85, "Introducing Marcus Marketing."], [38, 40.19, "Drop in your website."], [42, 44.72, "Marcus learns your brand."], [48, 52.96, "Makes your UGC ads, and your launch film."], [56, 59.41, "Posts everywhere your customers are."], [63, 66.56, "Runs your ads, and keeps the winners."], [70, 76.99, "Finds you new customers. Their number, their website, and what to pitch."], [80, 84.38, "And keeps it all running, on autopilot."], [89, 92.1, "Marcus. Marketing, handled."]];
+const VO = [[1, 4.8, "Every business has something worth seeing."], [10, 19.37, "But getting seen takes a brand, content, ads, and someone chasing every lead."], [21, 25.8, "That's a whole team. Most can't afford one."], [32.3, 36.31, "Now you have one. Marcus Marketing."], [38, 40.19, "Drop in your website."], [42, 44.72, "Marcus learns your brand."], [48, 52.96, "Makes your UGC ads, and your launch film."], [56, 59.41, "Posts everywhere your customers are."], [63, 66.56, "Runs your ads, and keeps the winners."], [70, 76.99, "Finds you new customers. Their number, their website, and what to pitch."], [80, 84.38, "And keeps it all running, on autopilot."], [89, 92.1, "Marcus. Marketing, handled."]];
 
 // ---------------------------------------------------------------- image sequences (lazy, LRU)
 const SEQ = {
@@ -71,12 +71,12 @@ const SHOTS = [
   [23.3, 28.5, 'full', { seq: 'w_alone', bw: true, push: 1.18 }],                  // "Most can't afford one."
   [28.5, 32, 'until', {}],
   // ── the drop: colour, and the real product
-  [32, 36, 'logo', {}],                                       // "Introducing Marcus Marketing."
+  [32, 36, 'logo', {}],                                       // "Now you have one. Marcus Marketing."
   [36, 40.7, 'ui', {                                         // "Drop in your website."
     ui: 'composer', fit: 1.6,
-    f: (u) => (u < 36.15 ? 1 : u < 37.6 ? between(u, 36.15, 37.55, 2, 48) : u < 37.8 ? 49 : between(u, 37.8, 39.3, 50, 70)),
+    f: (u) => (u < 36.15 ? 1 : u < 37.6 ? between(u, 36.15, 37.55, 2, 46) : u < 37.8 ? 47 : between(u, 37.8, 39.3, 48, 62)),
     focus: (u) => [M.kf(u, [[36, 330], [37.6, 400], [39.3, 400], [40.1, 700]], E.inOutCubic), 79],
-    beam: (u) => (u < 37.6 ? [26 + 7.1 * clamp((u - 36.15) / 1.4) * 47 + 14, 31] : u < 39.4 ? [196 + 7.2 * clamp((u - 37.8) / 1.5) * 21 + 12, 123] : null),
+    beam: (u) => (u < 37.6 ? [26 + 7.1 * clamp((u - 36.15) / 1.4) * 45 + 14, 31] : u < 39.4 ? [196 + 7.2 * clamp((u - 37.8) / 1.5) * 15 + 12, 123] : null),
     cursor: { from: [800, 190], to: 'send', t: [39.5, 40.3], click: 40.4 },
   }],
   [40.7, 42.5, 'ui', { ui: 'thinking', fit: 1.25, f: (u) => between(u, 40.7, 42.4, 1, 11), focus: () => [520, 430] }],
@@ -219,15 +219,15 @@ function shotUntil(ctx, u, [u0]) {
   const k = springU(u, 29.5, SPRING.gentle); if (k <= 0) return;
   ctx.save(); ctx.globalAlpha = clamp(k) * (1 - prog(u, 31.5, 31.9)); text(ctx, 'until now.', W / 2, H * 0.5 + 10, font(30, 500, UI), '#fff', 'center', 0.4); ctx.restore();
 }
-function shotLogo(ctx, u, [u0, u1], a, IMG) {        // "Introducing / Marcus Marketing."
+function shotLogo(ctx, u, [u0, u1], a, IMG) {        // "now you have one. / Marcus Marketing."
   const k = springU(u, u0 - 0.08, SPRING.bouncy);
   const mw = W * 0.17, mh = mw * IMG.mark.height / IMG.mark.width;
-  const lift = springU(u, 33.95, SPRING.snappy) * 60;
+  const lift = springU(u, 34.3, SPRING.snappy) * 60;
   const z = lerp(1.4, 1, k) * Math.pow(1.04, prog(u, u0, u1));
   const ti = springU(u, 32.3, SPRING.snappy);
-  if (ti > 0) { ctx.save(); ctx.globalAlpha = clamp(ti) * 0.75; text(ctx, 'introducing', W / 2, H * 0.46 - mh / 2 - 60 - lift + (1 - ti) * 12, font(30, 500, UI), '#fff', 'center', 2); ctx.restore(); }
+  if (ti > 0) { ctx.save(); ctx.globalAlpha = clamp(ti) * 0.75; text(ctx, 'now you have one.', W / 2, H * 0.46 - mh / 2 - 60 - lift + (1 - ti) * 12, font(30, 500, UI), '#fff', 'center', 2); ctx.restore(); }
   ctx.save(); ctx.translate(W / 2, H * 0.46 - lift); ctx.scale(z, z); ctx.globalAlpha = clamp(k * 1.5); ctx.drawImage(IMG.mark, -mw / 2, -mh / 2, mw, mh); ctx.restore();
-  const t = springU(u, 33.95, SPRING.snappy);
+  const t = springU(u, 34.3, SPRING.snappy);
   if (t > 0) {
     const f = font(84, 700, D), y = H * 0.46 + mh / 2 + 70 - lift + (1 - t) * 20;
     const w1 = layout(ctx, 'Marcus ', f, -2.5).width, w2 = layout(ctx, 'Marketing', f, -2.5).width, x = W / 2 - (w1 + w2) / 2;
