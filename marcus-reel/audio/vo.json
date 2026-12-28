@@ -16,8 +16,8 @@
  },
  {
   "u": 32.3,
-  "u1": 36.74,
-  "text": "Now you have one. Marcus for Marketing."
+  "u1": 34.74,
+  "text": "Marcus, for Marketing."
  },
  {
   "u": 38,
@@ -25,9 +25,9 @@
   "text": "Drop in your website."
  },
  {
-  "u": 42,
-  "u1": 44.72,
-  "text": "Marcus learns your brand."
+  "u": 41.1,
+  "u1": 47.77,
+  "text": "Marcus goes through your site, and grabs everything about your brand."
  },
  {
   "u": 48,
@@ -46,8 +46,8 @@
  },
  {
   "u": 70,
-  "u1": 76.99,
-  "text": "Finds you new customers. Their number, their website, and what to pitch."
+  "u1": 77.33,
+  "text": "Finds you new customers. Their number, email, site, and what to pitch."
  },
  {
   "u": 80,
@@ -55,8 +55,13 @@
   "text": "And keeps it all running, on autopilot."
  },
  {
-  "u": 89,
-  "u1": 92.1,
-  "text": "Marcus. Marketing, handled."
+  "u": 88.4,
+  "u1": 89.67,
+  "text": "Marcus."
+ },
+ {
+  "u": 90.1,
+  "u1": 92.31,
+  "text": "Marketing, handled."
  }
 ]

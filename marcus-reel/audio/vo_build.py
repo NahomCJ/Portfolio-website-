@@ -7,15 +7,16 @@ LINES = [  # (beat of speech onset, file, text)
   (1, 'L01', 'Every business has something worth seeing.'),
   (10, 'L02', 'But getting seen takes a brand, content, ads, and someone chasing every lead.'),
   (21, 'L03', "That's a whole team. Most can't afford one."),
-  (32.3, 'L04', 'Now you have one. Marcus for Marketing.'),
+  (32.3, 'L04', 'Marcus, for Marketing.'),
   (38, 'L05', 'Drop in your website.'),
-  (42, 'L06', 'Marcus learns your brand.'),
+  (41.1, 'L06', 'Marcus goes through your site, and grabs everything about your brand.'),
   (48, 'L07', 'Makes your UGC ads, and your launch film.'),
   (56, 'L08', 'Posts everywhere your customers are.'),
   (63, 'L09', 'Runs your ads, and keeps the winners.'),
-  (70, 'L10', 'Finds you new customers. Their number, their website, and what to pitch.'),
+  (70, 'L10', 'Finds you new customers. Their number, email, site, and what to pitch.'),
   (80, 'L11', 'And keeps it all running, on autopilot.'),
-  (89, 'L12', 'Marcus. Marketing, handled.'),
+  (88.4, 'L12a', 'Marcus.'),
+  (90.1, 'L12b', 'Marketing, handled.'),
 ]
 out = np.zeros(int(DUR * SR)); meta = []
 for u, f, txt in LINES:

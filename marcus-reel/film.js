@@ -21,7 +21,7 @@ const STAGES = [[0, [38, 20, 92]], [32, [110, 31, 214]], [40.7, [24, 140, 72]], 
 let STAGE = [0, 0, 0];
 function stageAt(u) { if (THEME !== 'color') return [0, 0, 0]; let c = STAGES[0][1]; for (const [a, rgb] of STAGES) if (u >= a) c = rgb; return c; }
 const rgba = (a) => `rgba(${STAGE[0]},${STAGE[1]},${STAGE[2]},${a})`;
-const VO = [[1, 4.8, "Every business has something worth seeing."], [10, 19.37, "But getting seen takes a brand, content, ads, and someone chasing every lead."], [21, 25.8, "That's a whole team. Most can't afford one."], [32.3, 36.74, "Now you have one. Marcus for Marketing."], [38, 40.19, "Drop in your website."], [42, 44.72, "Marcus learns your brand."], [48, 52.96, "Makes your UGC ads, and your launch film."], [56, 59.41, "Posts everywhere your customers are."], [63, 66.56, "Runs your ads, and keeps the winners."], [70, 76.99, "Finds you new customers. Their number, their website, and what to pitch."], [80, 84.38, "And keeps it all running, on autopilot."], [89, 92.1, "Marcus. Marketing, handled."]];
+const VO = [[1, 4.8, "Every business has something worth seeing."], [10, 19.37, "But getting seen takes a brand, content, ads, and someone chasing every lead."], [21, 25.8, "That's a whole team. Most can't afford one."], [32.3, 34.74, "Marcus, for Marketing."], [38, 40.19, "Drop in your website."], [41.1, 47.77, "Marcus goes through your site, and grabs everything about your brand."], [48, 52.96, "Makes your UGC ads, and your launch film."], [56, 59.41, "Posts everywhere your customers are."], [63, 66.56, "Runs your ads, and keeps the winners."], [70, 77.33, "Finds you new customers. Their number, email, site, and what to pitch."], [80, 84.38, "And keeps it all running, on autopilot."], [88.4, 89.67, "Marcus."], [90.1, 92.31, "Marketing, handled."]];
 
 // ---------------------------------------------------------------- image sequences (lazy, LRU)
 const SEQ = {
@@ -78,7 +78,7 @@ const SHOTS = [
   [23.3, 28.5, 'full', { seq: 'w_alone', bw: true, push: 1.18 }],                  // "Most can't afford one."
   [28.5, 32, 'until', {}],
   // ── the drop: colour, and the real product
-  [32, 36, 'logo', {}],                                       // "Now you have one. Marcus for Marketing."
+  [32, 36, 'logo', {}],                                       // "Marcus, for Marketing."
   [36, 40.7, 'ui', {                                         // "Drop in your website."
     ui: 'composer', fit: 1.6,
     f: (u) => (u < 36.15 ? 1 : u < 37.6 ? between(u, 36.15, 37.55, 2, 46) : u < 37.8 ? 47 : between(u, 37.8, 39.3, 48, 62)),
@@ -87,7 +87,7 @@ const SHOTS = [
     cursor: { from: [800, 190], to: 'send', t: [39.5, 40.3], click: 40.4 },
   }],
   [40.7, 42.5, 'ui', { ui: 'thinking', fit: 1.25, f: (u) => between(u, 40.7, 42.4, 1, 11), focus: () => [520, 430] }],
-  [42.5, 43.5, 'ui', { ui: 'palette', fit: 1.45, push: 0.1, focus: () => [560, 58] }],          // "Marcus learns your brand."
+  [42.5, 43.5, 'ui', { ui: 'palette', fit: 1.45, push: 0.1, focus: () => [560, 58] }],          // "...grabs everything about your brand."
   [43.5, 46.2, 'full', { seq: 'w_fz_green', word: 'brand.' }],
   [46.2, 48, 'ui', { ui: 'boards', fit: 1.4, push: 0.12, focus: (u) => [M.kf(u, [[46.2, 640], [48, 800]]), 165] }],
   [48, 49, 'ui', { ui: 'ugc', fit: 1.5, push: 0.1, focus: () => [520, 210] }],   // "Makes your UGC ads,"
@@ -96,15 +96,15 @@ const SHOTS = [
   [52.5, 56, 'full', { seq: 'w_fz_grab', word: 'launch film.' }],
   [56, 57.7, 'ui', { ui: 'posts', fit: 1.5, f: (u) => (u < 57.3 ? (u < 56.9 ? 0 : 1) : 2), focus: (u) => [M.kf(u, [[56, 440], [57.2, 790]]), 150],   // "Posts everywhere..."
     cursor: { from: [700, 260], to: 'post', t: [56.4, 57.1], click: 57.35 } }],
-  [57.7, 59, 'full', { seq: 'c_posts', word: 'posts.' }],
+  [57.7, 59, 'full', { seq: 'c_posts', word: 'posts.', icons: true }],
   [59, 60.5, 'ui', { ui: 'posted', fit: 1.45, push: 0.1, focus: () => [400, 70] }],
-  [60.5, 63, 'full', { seq: 'w_phone', word: 'posts.', w0: 57.7, sub: 'instagram · tiktok · linkedin · youtube · x', crisp: true }],
+  [60.5, 63, 'full', { seq: 'w_phone', word: 'posts.', w0: 57.7, icons: true, crisp: true }],
   [63, 64.6, 'ui', { ui: 'table', fit: 1.5, f: (u) => between(u, 63, 64.6, 1, 7.99), focus: () => [470, 200] }],   // "Runs your ads,"
   [64.6, 65.6, 'ui', { ui: 'kpi', fit: 1.6, focus: (u) => [M.kf(u, [[64.6, 620], [65.6, 740]]), 60], cursor: { from: [520, 120], to: 'revenue', t: [64.7, 65.3] } }],
   [65.6, 67, 'full', { seq: 'w_fz_ice', word: 'ads.' }],
   [67, 68.5, 'ui', { ui: 'table', fit: 1.9, f: () => 1, focus: (u) => [M.kf(u, [[67, 860], [68.5, 920]]), 140] }],   // "...keeps the winners."
   [68.5, 70, 'full', { seq: 'w_fz_yellow', word: 'ads.', w0: 65.6, sub: 'keeps the winners.' }],
-  // ── Lead Finder: "Finds you new customers. Their number, their website, and what to pitch."
+  // ── Lead Finder: "Finds you new customers. Their number, email, site, and what to pitch."
   [70, 72.4, 'ui', {
     ui: 'leads', fit: 1.6,
     f: (u) => (u < 70.15 ? 1 : u < 70.9 ? between(u, 70.15, 70.85, 2, 6) : u < 71.05 ? 7 : between(u, 71.05, 71.8, 8, 17)),
@@ -186,13 +186,25 @@ function ibeam(ctx, x, y, s) {               // the text cursor ref 2 parks besi
 }
 
 // ---------------------------------------------------------------- shots
-function shotFull(ctx, u, [u0, u1], a) {
+const ICONS = ['instagram', 'tiktok', 'linkedin', 'youtube', 'facebook', 'x', 'threads', 'pinterest', 'reddit', 'snapchat'];
+function shotFull(ctx, u, [u0, u1], a, IMG = {}) {
   cover(ctx, F(a.seq, fr(u, u0, a.off)), 0, 0, W, H, { zoom: Math.pow(a.push ?? 1.07, prog(u, u0, u1)) * lerp(1.05, 1, springU(u, u0, SPRING.gentle)), bw: a.bw, fy: a.fy ?? 0.5 });
   if (a.word) {
     const g = ctx.createLinearGradient(0, 0, W * 0.6, 0); g.addColorStop(0, 'rgba(0,0,0,0.7)'); g.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     bigWord(ctx, u, a.word, a.w0 ?? u0, 150, H * 0.53);
     if (a.sub) subLine(ctx, u, a.sub, a.w0 ?? u0, 150, H * 0.53 + 62);
+    if (a.icons) {                                       // the platforms it posts to, one tile per beat-quarter
+      const s = 84, gap = 16, y = H * 0.53 + 56, t0 = (a.w0 ?? u0) + 0.45;
+      ICONS.forEach((n, i) => {
+        const im = IMG['ic_' + n]; if (!im) return;
+        const k = springU(u, t0 + i * 0.12, SPRING.bouncy); if (k <= 0) return;
+        const x = 150 + i * (s + gap), sc = lerp(0.4, 1, Math.min(k, 1.2));
+        ctx.save(); ctx.globalAlpha = clamp(k * 2); ctx.translate(x + s / 2, y + s / 2); ctx.scale(sc, sc);
+        ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+        ctx.drawImage(im, -s / 2, -s / 2, s, s); ctx.restore();
+      });
+    }
   }
 }
 function shotBox(ctx, u, [u0, u1], a) {
@@ -226,15 +238,13 @@ function shotUntil(ctx, u, [u0]) {
   const k = springU(u, 29.5, SPRING.gentle); if (k <= 0) return;
   ctx.save(); ctx.globalAlpha = clamp(k) * (1 - prog(u, 31.5, 31.9)); text(ctx, 'until now.', W / 2, H * 0.5 + 10, font(30, 500, UI), '#fff', 'center', 0.4); ctx.restore();
 }
-function shotLogo(ctx, u, [u0, u1], a, IMG) {        // "now you have one. / Marcus for Marketing."
+function shotLogo(ctx, u, [u0, u1], a, IMG) {        // "Marcus for Marketing."
   const k = springU(u, u0 - 0.08, SPRING.bouncy);
   const mw = W * 0.17, mh = mw * IMG.mark.height / IMG.mark.width;
-  const lift = springU(u, 34.3, SPRING.snappy) * 60;
+  const lift = springU(u, 32.45, SPRING.snappy) * 60;
   const z = lerp(1.4, 1, k) * Math.pow(1.04, prog(u, u0, u1));
-  const ti = springU(u, 32.3, SPRING.snappy);
-  if (ti > 0) { ctx.save(); ctx.globalAlpha = clamp(ti) * 0.75; text(ctx, 'now you have one.', W / 2, H * 0.46 - mh / 2 - 60 - lift + (1 - ti) * 12, font(30, 500, UI), '#fff', 'center', 2); ctx.restore(); }
   ctx.save(); ctx.translate(W / 2, H * 0.46 - lift); ctx.scale(z, z); ctx.globalAlpha = clamp(k * 1.5); ctx.drawImage(IMG.mark, -mw / 2, -mh / 2, mw, mh); ctx.restore();
-  const t = springU(u, 34.3, SPRING.snappy);
+  const t = springU(u, 32.45, SPRING.snappy);
   if (t > 0) {
     const f = font(84, 700, D), y = H * 0.46 + mh / 2 + 70 - lift + (1 - t) * 20;
     const w1 = layout(ctx, 'Marcus ', f, -2.5).width, w3 = layout(ctx, 'for ', f, -2.5).width, w2 = layout(ctx, 'Marketing', f, -2.5).width, x = W / 2 - (w1 + w3 + w2) / 2;
@@ -273,7 +283,7 @@ function shotEnd(ctx, u, [u0], a, IMG) {
   const card = (t0, t1, draw) => { if (u < t0 || u >= t1) return; const k = springU(u, t0, SPRING.gentle); ctx.save(); ctx.globalAlpha = clamp(k * 1.3) * out; draw(k); ctx.restore(); };
   card(88, 90, (k) => { const mw = W * 0.13, mh = mw * IMG.mark.height / IMG.mark.width, s = lerp(1.12, 1, k);
     ctx.translate(W / 2, H * 0.42); ctx.scale(s, s); ctx.drawImage(IMG.mark, -mw / 2, -mh / 2, mw, mh);
-    const t = springU(u, 88.95, SPRING.snappy); ctx.globalAlpha *= clamp(t); text(ctx, 'Marcus', 0, mh / 2 + 100 + (1 - t) * 14, font(92, 700, D), '#fff', 'center', -2); });
+    const t = springU(u, 88.35, SPRING.snappy); ctx.globalAlpha *= clamp(t); text(ctx, 'Marcus', 0, mh / 2 + 100 + (1 - t) * 14, font(92, 700, D), '#fff', 'center', -2); });
   card(90, 93.3, () => {
     const line = 'Marketing, handled.', n = Math.round(line.length * clamp((u - 90.05) / 1.3)), f = font(104, 700, D);
     const full = layout(ctx, line, f, -3).width, x = W / 2 - full / 2, y = H * 0.47;
@@ -312,7 +322,7 @@ function paint(ctx, u, IMG) {
 let PCV = null;
 M.film({
   fonts: [font(100, 700, D), font(100, 650, D), font(40, 500, UI), font(34, 600, UI)],
-  images: { mark: 'assets/img/mark-white.png' },
+  images: { mark: 'assets/img/mark-white.png', ...Object.fromEntries(ICONS.map((n) => ['ic_' + n, `assets/img/icons/${n}.svg`])) },
   hits: HITS,
   samples: 8,
   async prepare(t0, t1) {

@@ -10,5 +10,5 @@ await shot();
 const ta = p.locator('textarea').first(); await ta.click(); await p.waitForTimeout(300); await shot();
 for (const ch of 'Grow my coffee brand. I want more online sales.') { await p.keyboard.type(ch); await shot(); }
 const site = p.getByPlaceholder('Your website, for a full overview'); await site.click(); await p.waitForTimeout(300); await shot();
-for (const ch of 'drinkfizziq.com') { await p.keyboard.type(ch); await shot(); }
+for (const ch of 'fizziq.com') { await p.keyboard.type(ch); await shot(); }
 console.log('frames', n); await b.close();

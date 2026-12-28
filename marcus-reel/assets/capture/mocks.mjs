@@ -27,7 +27,7 @@ export async function seedStorage(ctx) {
 
 const PID = '1'
 const NAME = 'FIZZIQ'
-const SITE = 'https://drinkfizziq.com'
+const SITE = 'https://fizziq.com'
 const TAGLINE = 'Small batch. Big fizz.'
 const COLORS = ['#1F9D4A', '#F0507A', '#F5B700', '#F26B1D', '#141414']
 const ONE_LINER = 'Small-batch sparkling soda made with real fruit in Austin, sold online by the case and in local shops.'
@@ -240,7 +240,7 @@ const CAPTIONS = {
   instagram: `Small batch. Big fizz. 🥤\n\nMeet Mango Spark: real mango, a little lime, 5g of sugar and bubbles that actually last. Brewed in East Austin, cold in your fridge by Thursday.\n\nFree local delivery on every case. Link in bio.\n\n#craftsoda #austineats #atx #fizziq`,
   tiktok: `POV: your first sip of a soda with 5g of sugar that still tastes like a soda 🥤 Austin, you’ve been settling. #sodatok #austintx #craftsoda`,
   linkedin: `We started FIZZIQ with one belief: soda doesn’t need 40g of sugar to taste good.\n\nOne year later we brew every week in East Austin and ship by Thursday. Case orders went from 40 to 600+ this year, almost all by word of mouth.\n\nIf your office fridge needs an upgrade, we’d love to send a free variety case. 🥤`,
-  x: `Soda doesn’t need 40g of sugar. Real fruit, big fizz, 5g. Brewed in East Austin → at your door Thursday. 🥤 drinkfizziq.com`,
+  x: `Soda doesn’t need 40g of sugar. Real fruit, big fizz, 5g. Brewed in East Austin → at your door Thursday. 🥤 fizziq.com`,
   facebook: `Austin friends: free soda tastings every Saturday 11am-2pm at our East Austin brewery. 🥤 Four flavours, one cooler, and a can to take home. Bring a friend!`,
   threads: `Hot take: you don’t hate soda, you hate sugar crashes. Real fruit, 5g sugar, big fizz. Austin, try us. 🥤`,
   youtube: `Brew day at FIZZIQ: from real fruit to a cold can in 48 hours. #shorts #soda #austin`,

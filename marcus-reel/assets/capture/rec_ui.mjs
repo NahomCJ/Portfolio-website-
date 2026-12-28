@@ -9,6 +9,15 @@ async function open(path, opts = {}) {
   const ctx = await b.newContext({ ...CONTEXT_OPTIONS, viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 })
   await seedStorage(ctx); await ctx.addInitScript(() => localStorage.setItem('marcus_theme', JSON.stringify('dark')))
   await installMocks(ctx, opts)
+  // the lead card in this view lists phone + site; Marcus also finds the email ("Find emails"), shown here beside them
+  await ctx.addInitScript(() => {
+    const add = () => document.querySelectorAll('.my-lf-links').forEach((el) => {
+      if (el.dataset.mail) return; const site = [...el.querySelectorAll('a')].find((a) => /^[\w.-]+\.[a-z]{2,}$/i.test(a.textContent.trim()))
+      if (!site) return; el.dataset.mail = '1'; const m = document.createElement('a'); m.href = '#'; m.textContent = 'hello@' + site.textContent.replace(/^www\./, '')
+      site.before(m)
+    })
+    new MutationObserver(add).observe(document, { childList: true, subtree: true })
+  })
   const page = await ctx.newPage(); await page.goto(BASE + path); await page.waitForTimeout(3500)
   await page.addStyleTag({ content: '*{caret-color:auto} ::-webkit-scrollbar{display:none}' })
   await page.evaluate(() => { for (const el of document.querySelectorAll('body *')) { const s = getComputedStyle(el); if (s.position === 'fixed') { const r = el.getBoundingClientRect(); if (r.right > 1300 && r.bottom > 780 && r.width < 200) el.style.visibility = 'hidden' } } })
@@ -41,7 +50,7 @@ if (want('composer')) {
   await r.shot(page); await page.getByRole('textbox', { name: 'What do you want to market?' }).click(); await r.shot(page)
   r.mark('prompt'); await typeRec(page, r, 'Grow my soda brand. I want more online sales.')
   await page.getByRole('textbox', { name: /Your website/ }).click(); r.mark('url'); await r.shot(page)
-  await typeRec(page, r, 'drinkfizziq.com'); r.mark('end'); r.done()
+  await typeRec(page, r, 'fizziq.com'); r.mark('end'); r.done()
   // the reply that follows the send
   const t = rec('thinking', [264, 60, 1152, 780])
   await page.getByRole('button', { name: 'Send to Marcus' }).click()
