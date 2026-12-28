@@ -17,7 +17,7 @@ LINES = [  # (beat of speech onset, file, text)
   (70, 'L10', 'Finds you new customers. Their number, email, site, and what to pitch.'),
   (80, 'L11', 'And keeps it all running, on autopilot.'),
   (88.4, 'L12a', 'Marcus.'),
-  (92.1, 'L12b', 'Marketing, handled.'),
+  (91.1, 'L12b', 'Marketing, handled.'),
 ]
 out = np.zeros(int(DUR * SR)); meta = []
 for u, f, txt in LINES:
