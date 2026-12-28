@@ -23,6 +23,7 @@ const SEQ = {
   c_leads: 90, c_car: 66, c_auto: 66,
   p_own1: 1, p_own2: 1, p_own3: 1, p_own4: 1, p_own5: 1, p_own6: 1, p_own7: 1, p_own8: 1, p_own9: 1, p_roast: 1, p_roast2: 1, p_pour: 1, p_call: 1, p_barista: 1,   // stills (Pinterest)
   w_own1: 1, w_cafe2: 1, w_own2: 1, w_bar: 1, w_roast: 1, w_roast3: 1, w_own8: 1, w_own9: 1, w_roast2: 1, w_barista: 1, w_bean: 1, w_shop: 1, w_counter: 1, w_pour2: 1, w_own10: 1, w_cafe: 1, w_kitchen: 1, w_write: 1, w_creator: 1, w_alone: 1, w_ugc: 1, w_phone: 1, w_call: 1, w_window: 1, w_lamp: 1, w_desk: 1, w_face: 1,   // full-frame stills (Pinterest)
+  w_fz_duo: 1, w_fz_grab: 1, w_fz_green: 1, w_fz_ice: 1, w_fz_orange: 1, w_fz_stack: 1, w_fz_yellow: 1, w_fzp_yellow: 1, w_fzp_ice: 1,   // FIZZIQ soda (Pinterest)
   v_pour: 90, v_subway: 90, v_cafe: 90, v_espresso: 120, v_phone: 60, v_smile: 60,   // video clips (Pinterest)
   m_0: 11, m_1: 11, m_2: 10, m_3: 10, m_4: 10, m_5: 11, m_6: 11, m_7: 11,
 };
@@ -50,18 +51,18 @@ const fr = (u, u0, off = 0) => off + (u - u0) * M.GRID.period * 30;      // beat
 const between = (u, a, b, i0, i1) => lerp(i0, i1, prog(u, a, b));      // frame index ramp
 
 // ---------------------------------------------------------------- timeline [u0, u1, kind, args]
-const FACES = [['w_own1', 0.22], ['w_own2', 0.25], ['w_face', 0.3], ['w_own9', 0.2], ['w_own10', 0.28], ['w_bar', 0.3], ['w_own8', 0.25], ['w_cafe2', 0.3]];
+const FACES = [['w_own1', 0.22], ['w_own2', 0.25], ['w_face', 0.3], ['w_own9', 0.2], ['w_own10', 0.28], ['w_fz_grab', 0.4], ['w_own8', 0.25], ['w_fz_orange', 0.5]];
 const SHOTS = [
   // ── act 1 (B&W, the breakdown): "Every business has something worth seeing."
-  [0, 2, 'full', { seq: 'v_pour', bw: true }],
-  [2, 3.5, 'full', { seq: 'w_cafe', bw: true }],
+  [0, 2, 'full', { seq: 'w_fz_ice', bw: true }],
+  [2, 3.5, 'full', { seq: 'w_fz_duo', bw: true }],
   [3.5, 5, 'full', { seq: 'v_subway', bw: true }],
   [5, 7, 'full', { seq: 'k_phone', bw: true }],
   [7, 8.5, 'full', { seq: 'w_write', bw: true }],
   [8.5, 10, 'black', {}],
   // "But getting seen takes a brand, content, ads, and someone chasing every lead."
   [10, 12.2, 'full', { seq: 'k_set', bw: true }],
-  [12.2, 13.5, 'full', { seq: 'v_cafe', bw: true }],
+  [12.2, 13.5, 'full', { seq: 'w_fz_stack', bw: true }],
   [13.5, 14.6, 'full', { seq: 'w_creator', bw: true }],
   [14.6, 15.6, 'full', { seq: 'k_chart', bw: true }],
   [15.6, 17.5, 'full', { seq: 'k_shake', bw: true }],
@@ -80,12 +81,12 @@ const SHOTS = [
   }],
   [40.7, 42.5, 'ui', { ui: 'thinking', fit: 1.25, f: (u) => between(u, 40.7, 42.4, 1, 11), focus: () => [520, 430] }],
   [42.5, 43.5, 'ui', { ui: 'palette', fit: 1.45, push: 0.1, focus: () => [560, 58] }],          // "Marcus learns your brand."
-  [43.5, 46.2, 'full', { seq: 'v_espresso', word: 'brand.' }],
+  [43.5, 46.2, 'full', { seq: 'w_fz_green', word: 'brand.' }],
   [46.2, 48, 'ui', { ui: 'boards', fit: 1.4, push: 0.12, focus: (u) => [M.kf(u, [[46.2, 640], [48, 800]]), 165] }],
   [48, 49, 'ui', { ui: 'ugc', fit: 1.5, push: 0.1, focus: () => [520, 210] }],   // "Makes your UGC ads,"
   [49, 51.25, 'full', { seq: 'w_ugc', word: 'ugc ads.' }],
   [51.25, 52.5, 'ui', { ui: 'film', fit: 1.3, push: 0.1, focus: () => [560, 165] }], // "and your launch film."
-  [52.5, 56, 'full', { seq: 'c_film', word: 'launch film.' }],
+  [52.5, 56, 'full', { seq: 'w_fz_grab', word: 'launch film.' }],
   [56, 57.7, 'ui', { ui: 'posts', fit: 1.5, f: (u) => (u < 57.3 ? (u < 56.9 ? 0 : 1) : 2), focus: (u) => [M.kf(u, [[56, 440], [57.2, 790]]), 150],   // "Posts everywhere..."
     cursor: { from: [700, 260], to: 'post', t: [56.4, 57.1], click: 57.35 } }],
   [57.7, 59, 'full', { seq: 'c_posts', word: 'posts.' }],
@@ -93,9 +94,9 @@ const SHOTS = [
   [60.5, 63, 'full', { seq: 'w_phone', word: 'posts.', w0: 57.7, sub: 'instagram · tiktok · linkedin · youtube · x', crisp: true }],
   [63, 64.6, 'ui', { ui: 'table', fit: 1.5, f: (u) => between(u, 63, 64.6, 1, 7.99), focus: () => [470, 200] }],   // "Runs your ads,"
   [64.6, 65.6, 'ui', { ui: 'kpi', fit: 1.6, focus: (u) => [M.kf(u, [[64.6, 620], [65.6, 740]]), 60], cursor: { from: [520, 120], to: 'revenue', t: [64.7, 65.3] } }],
-  [65.6, 67, 'obj', { seq: 'c_ads', word: 'ads.' }],
+  [65.6, 67, 'obj', { seq: 'w_fzp_ice', word: 'ads.' }],
   [67, 68.5, 'ui', { ui: 'table', fit: 1.9, f: () => 1, focus: (u) => [M.kf(u, [[67, 860], [68.5, 920]]), 140] }],   // "...keeps the winners."
-  [68.5, 70, 'obj', { seq: 'c_ads2', word: 'ads.', w0: 65.6, sub: 'keeps the winners.' }],
+  [68.5, 70, 'obj', { seq: 'w_fzp_yellow', word: 'ads.', w0: 65.6, sub: 'keeps the winners.' }],
   // ── Lead Finder: "Finds you new customers. Their number, their website, and what to pitch."
   [70, 72.4, 'ui', {
     ui: 'leads', fit: 1.6,
@@ -113,12 +114,12 @@ const SHOTS = [
     beam: (u) => (u > 76.75 && u < 77.55 ? [660 + 280 * clamp((u - 76.75) / 0.75), 87] : null) }],
   [77.6, 80, 'full', { seq: 'w_call', word: 'leads.', sub: 'number · website · what to pitch' }],
   // ── Autopilot: "And keeps it all running, on autopilot."
-  [80, 81.6, 'full', { seq: 'v_phone', word: 'autopilot.' }],
+  [80, 81.6, 'full', { seq: 'w_fz_orange', word: 'autopilot.' }],
   [81.6, 82.6, 'ui', { ui: 'when', fit: 1.5, push: 0.1, focus: () => [300, 120] }],
-  [82.6, 83.5, 'full', { seq: 'v_smile' }],
+  [82.6, 83.5, 'full', { seq: 'w_fz_duo' }],
   [83.5, 86.5, 'ui', { ui: 'auto', fit: 2.4, f: (u) => (u < 84.5 ? 0 : between(u, 84.5, 85, 1, 6)), focus: (u) => [M.kf(u, [[83.5, 940], [84.7, 1010]]), 35],
     cursor: { from: [900, 140], to: 'switch', t: [83.7, 84.4], click: 84.5 } }],
-  ...[0, 1, 2].map((i) => [86.5 + i * 0.5, 87 + i * 0.5, 'flash', { seq: ['m_0', 'm_2', 'w_shop'][i] }]),
+  ...[0, 1, 2].map((i) => [86.5 + i * 0.5, 87 + i * 0.5, 'flash', { seq: ['w_fz_yellow', 'm_2', 'w_fz_stack'][i] }]),
   [88, 100, 'end', {}],
 ];
 const POPS = [48, 63, 70, 80];      // ref 1: a full-frame colour hit for two frames at the top of a section
