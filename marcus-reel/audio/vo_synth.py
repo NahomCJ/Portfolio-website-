@@ -7,7 +7,7 @@ lines = [
  "Every business has something worth seeing.",
  "But getting seen takes a brand, content, ads, and someone chasing every lead.",
  "That's a whole team. Most can't afford one.",
- "Now you have one. Marcus Marketing.",
+ "Now you have one. Marcus, for Marketing.",
  "Drop in your website.",
  "Marcus learns your brand.",
  "Makes your U G C ads, and your launch film.",

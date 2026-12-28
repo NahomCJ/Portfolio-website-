@@ -14,7 +14,14 @@ import UIM from './assets/ui/index.js';
 const { W, H, E, prog, lerp, clamp, springU, SPRING, font, layout, text, bump } = M;
 const D = 'Display', UI = 'UI';
 const VIOLET = '#A98BF5', DEEP = '#6E1FD6';
-const VO = [[1, 4.8, "Every business has something worth seeing."], [10, 19.37, "But getting seen takes a brand, content, ads, and someone chasing every lead."], [21, 25.8, "That's a whole team. Most can't afford one."], [32.3, 36.31, "Now you have one. Marcus Marketing."], [38, 40.19, "Drop in your website."], [42, 44.72, "Marcus learns your brand."], [48, 52.96, "Makes your UGC ads, and your launch film."], [56, 59.41, "Posts everywhere your customers are."], [63, 66.56, "Runs your ads, and keeps the winners."], [70, 76.99, "Finds you new customers. Their number, their website, and what to pitch."], [80, 84.38, "And keeps it all running, on autopilot."], [89, 92.1, "Marcus. Marketing, handled."]];
+// THEME: 'black' = the black stage (refs); 'color' = every section on its own colour. Preview with ?theme=color; to render the colour cut, set THEME_DEFAULT to 'color'.
+const THEME_DEFAULT = 'black';
+const THEME = typeof location !== 'undefined' && /theme=color/.test(location.search) ? 'color' : THEME_DEFAULT;
+const STAGES = [[0, [38, 20, 92]], [32, [110, 31, 214]], [40.7, [24, 140, 72]], [48, [222, 58, 104]], [56, [236, 98, 24]], [63, [40, 96, 232]], [70, [12, 140, 128]], [80, [110, 31, 214]], [88, [110, 31, 214]]];
+let STAGE = [0, 0, 0];
+function stageAt(u) { if (THEME !== 'color') return [0, 0, 0]; let c = STAGES[0][1]; for (const [a, rgb] of STAGES) if (u >= a) c = rgb; return c; }
+const rgba = (a) => `rgba(${STAGE[0]},${STAGE[1]},${STAGE[2]},${a})`;
+const VO = [[1, 4.8, "Every business has something worth seeing."], [10, 19.37, "But getting seen takes a brand, content, ads, and someone chasing every lead."], [21, 25.8, "That's a whole team. Most can't afford one."], [32.3, 36.74, "Now you have one. Marcus for Marketing."], [38, 40.19, "Drop in your website."], [42, 44.72, "Marcus learns your brand."], [48, 52.96, "Makes your UGC ads, and your launch film."], [56, 59.41, "Posts everywhere your customers are."], [63, 66.56, "Runs your ads, and keeps the winners."], [70, 76.99, "Finds you new customers. Their number, their website, and what to pitch."], [80, 84.38, "And keeps it all running, on autopilot."], [89, 92.1, "Marcus. Marketing, handled."]];
 
 // ---------------------------------------------------------------- image sequences (lazy, LRU)
 const SEQ = {
@@ -54,24 +61,24 @@ const between = (u, a, b, i0, i1) => lerp(i0, i1, prog(u, a, b));      // frame 
 const FACES = [['w_own1', 0.22], ['w_own2', 0.25], ['w_face', 0.3], ['w_own9', 0.2], ['w_own10', 0.28], ['w_fz_grab', 0.4], ['w_own8', 0.25], ['w_fz_orange', 0.5]];
 const SHOTS = [
   // ── act 1 (B&W, the breakdown): "Every business has something worth seeing."
-  [0, 2, 'full', { seq: 'w_fz_ice', bw: true }],
-  [2, 3.5, 'full', { seq: 'w_fz_duo', bw: true }],
-  [3.5, 5, 'full', { seq: 'v_subway', bw: true }],
-  [5, 7, 'full', { seq: 'k_phone', bw: true }],
-  [7, 8.5, 'full', { seq: 'w_write', bw: true }],
+  [0, 2, 'full', { seq: 'w_fz_ice' }],
+  [2, 3.5, 'full', { seq: 'w_fz_duo' }],
+  [3.5, 5, 'full', { seq: 'v_subway' }],
+  [5, 7, 'full', { seq: 'k_phone' }],
+  [7, 8.5, 'full', { seq: 'w_write' }],
   [8.5, 10, 'black', {}],
   // "But getting seen takes a brand, content, ads, and someone chasing every lead."
-  [10, 12.2, 'full', { seq: 'k_set', bw: true }],
-  [12.2, 13.5, 'full', { seq: 'w_fz_stack', bw: true }],
-  [13.5, 14.6, 'full', { seq: 'w_creator', bw: true }],
-  [14.6, 15.6, 'full', { seq: 'k_chart', bw: true }],
-  [15.6, 17.5, 'full', { seq: 'k_shake', bw: true }],
-  ...FACES.map(([s, fy], i) => [17.5 + i * 0.5, 18 + i * 0.5, 'full', { seq: s, bw: true, fy }]),   // ref 2's 0.25 s portrait run
-  [21.5, 23.3, 'full', { seq: 'k_team', bw: true }],          // "That's a whole team."
+  [10, 12.2, 'full', { seq: 'k_set' }],
+  [12.2, 13.5, 'full', { seq: 'w_fz_stack' }],
+  [13.5, 14.6, 'full', { seq: 'w_creator' }],
+  [14.6, 15.6, 'full', { seq: 'k_chart' }],
+  [15.6, 17.5, 'full', { seq: 'k_shake' }],
+  ...FACES.map(([s, fy], i) => [17.5 + i * 0.5, 18 + i * 0.5, 'full', { seq: s, fy }]),   // ref 2's 0.25 s portrait run
+  [21.5, 23.3, 'full', { seq: 'k_team' }],          // "That's a whole team."
   [23.3, 28.5, 'full', { seq: 'w_alone', bw: true, push: 1.18 }],                  // "Most can't afford one."
   [28.5, 32, 'until', {}],
   // ── the drop: colour, and the real product
-  [32, 36, 'logo', {}],                                       // "Now you have one. Marcus Marketing."
+  [32, 36, 'logo', {}],                                       // "Now you have one. Marcus for Marketing."
   [36, 40.7, 'ui', {                                         // "Drop in your website."
     ui: 'composer', fit: 1.6,
     f: (u) => (u < 36.15 ? 1 : u < 37.6 ? between(u, 36.15, 37.55, 2, 46) : u < 37.8 ? 47 : between(u, 37.8, 39.3, 48, 62)),
@@ -94,9 +101,9 @@ const SHOTS = [
   [60.5, 63, 'full', { seq: 'w_phone', word: 'posts.', w0: 57.7, sub: 'instagram · tiktok · linkedin · youtube · x', crisp: true }],
   [63, 64.6, 'ui', { ui: 'table', fit: 1.5, f: (u) => between(u, 63, 64.6, 1, 7.99), focus: () => [470, 200] }],   // "Runs your ads,"
   [64.6, 65.6, 'ui', { ui: 'kpi', fit: 1.6, focus: (u) => [M.kf(u, [[64.6, 620], [65.6, 740]]), 60], cursor: { from: [520, 120], to: 'revenue', t: [64.7, 65.3] } }],
-  [65.6, 67, 'obj', { seq: 'w_fzp_ice', word: 'ads.' }],
+  [65.6, 67, 'full', { seq: 'w_fz_ice', word: 'ads.' }],
   [67, 68.5, 'ui', { ui: 'table', fit: 1.9, f: () => 1, focus: (u) => [M.kf(u, [[67, 860], [68.5, 920]]), 140] }],   // "...keeps the winners."
-  [68.5, 70, 'obj', { seq: 'w_fzp_yellow', word: 'ads.', w0: 65.6, sub: 'keeps the winners.' }],
+  [68.5, 70, 'full', { seq: 'w_fz_yellow', word: 'ads.', w0: 65.6, sub: 'keeps the winners.' }],
   // ── Lead Finder: "Finds you new customers. Their number, their website, and what to pitch."
   [70, 72.4, 'ui', {
     ui: 'leads', fit: 1.6,
@@ -150,7 +157,7 @@ function feather(ctx, x, y, w, h, f) {
   const g1 = ctx.createLinearGradient(0, y, 0, y + f), g2 = ctx.createLinearGradient(0, y + h, 0, y + h - f);
   const g3 = ctx.createLinearGradient(x, 0, x + f, 0), g4 = ctx.createLinearGradient(x + w, 0, x + w - f, 0);
   for (const [g, r] of [[g1, [x, y, w, f]], [g2, [x, y + h - f, w, f]], [g3, [x, y, f, h]], [g4, [x + w - f, y, f, h]]]) {
-    g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(...r);
+    g.addColorStop(0, rgba(1)); g.addColorStop(1, rgba(0)); ctx.fillStyle = g; ctx.fillRect(...r);
   }
 }
 // ref 1: one word types on beside the object, block caret
@@ -219,7 +226,7 @@ function shotUntil(ctx, u, [u0]) {
   const k = springU(u, 29.5, SPRING.gentle); if (k <= 0) return;
   ctx.save(); ctx.globalAlpha = clamp(k) * (1 - prog(u, 31.5, 31.9)); text(ctx, 'until now.', W / 2, H * 0.5 + 10, font(30, 500, UI), '#fff', 'center', 0.4); ctx.restore();
 }
-function shotLogo(ctx, u, [u0, u1], a, IMG) {        // "now you have one. / Marcus Marketing."
+function shotLogo(ctx, u, [u0, u1], a, IMG) {        // "now you have one. / Marcus for Marketing."
   const k = springU(u, u0 - 0.08, SPRING.bouncy);
   const mw = W * 0.17, mh = mw * IMG.mark.height / IMG.mark.width;
   const lift = springU(u, 34.3, SPRING.snappy) * 60;
@@ -230,8 +237,10 @@ function shotLogo(ctx, u, [u0, u1], a, IMG) {        // "now you have one. / Mar
   const t = springU(u, 34.3, SPRING.snappy);
   if (t > 0) {
     const f = font(84, 700, D), y = H * 0.46 + mh / 2 + 70 - lift + (1 - t) * 20;
-    const w1 = layout(ctx, 'Marcus ', f, -2.5).width, w2 = layout(ctx, 'Marketing', f, -2.5).width, x = W / 2 - (w1 + w2) / 2;
-    ctx.save(); ctx.globalAlpha = clamp(t); text(ctx, 'Marcus', x, y, f, '#fff', 'left', -2.5); text(ctx, 'Marketing', x + w1, y, f, VIOLET, 'left', -2.5); ctx.restore();
+    const w1 = layout(ctx, 'Marcus ', f, -2.5).width, w3 = layout(ctx, 'for ', f, -2.5).width, w2 = layout(ctx, 'Marketing', f, -2.5).width, x = W / 2 - (w1 + w3 + w2) / 2;
+    ctx.save(); ctx.globalAlpha = clamp(t); text(ctx, 'Marcus', x, y, f, '#fff', 'left', -2.5);
+    ctx.globalAlpha = clamp(t) * 0.7; text(ctx, 'for', x + w1, y, f, '#fff', 'left', -2.5);
+    ctx.globalAlpha = clamp(t); text(ctx, 'Marketing', x + w1 + w3, y, f, THEME === 'color' ? '#fff' : VIOLET, 'left', -2.5); ctx.restore();
   }
   const f = bump(u, u0, 0.3); if (f > 0) { ctx.fillStyle = `rgba(255,255,255,${0.9 * f})`; ctx.fillRect(0, 0, W, H); }
 }
@@ -269,7 +278,7 @@ function shotEnd(ctx, u, [u0], a, IMG) {
     const line = 'Marketing, handled.', n = Math.round(line.length * clamp((u - 90.05) / 1.3)), f = font(104, 700, D);
     const full = layout(ctx, line, f, -3).width, x = W / 2 - full / 2, y = H * 0.47;
     text(ctx, line.slice(0, Math.min(n, 11)), x, y, f, '#fff', 'left', -3);
-    if (n > 11) text(ctx, line.slice(11, n), x + layout(ctx, 'Marketing, ', f, -3).width, y, f, VIOLET, 'left', -3);
+    if (n > 11) text(ctx, line.slice(11, n), x + layout(ctx, 'Marketing, ', f, -3).width, y, f, THEME === 'color' ? '#D9C9FF' : VIOLET, 'left', -3);
   });
   card(93.3, 95.4, () => text(ctx, 'getmarcus.ai', W / 2, H * 0.47, font(80, 650, D), '#fff', 'center', -2));
   card(95.4, 100, (k) => { const mw = W * 0.075, mh = mw * IMG.mark.height / IMG.mark.width; ctx.drawImage(IMG.mark, W / 2 - mw / 2, H * 0.46 - mh / 2, mw, mh); });
@@ -294,10 +303,10 @@ function caption(ctx, u) {
 const KINDS = { full: shotFull, box: shotBox, obj: shotObj, tri: shotTri, alone: shotAlone, until: shotUntil, logo: shotLogo, ui: shotUI, flash: shotFlash, end: shotEnd, black: shotBlack };
 const GRAIN = [];
 function paint(ctx, u, IMG) {
-  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  STAGE = stageAt(u); ctx.fillStyle = rgba(1); ctx.fillRect(0, 0, W, H);
   const s = SHOTS.find(([a, b]) => u >= a && u < b) || SHOTS[SHOTS.length - 1];
   KINDS[s[2]](ctx, u, [s[0], s[1]], s[3], IMG);
-  const pop = POPS.find((p) => u >= p - 0.02 && u < p + 0.14); if (pop) { ctx.fillStyle = DEEP; ctx.fillRect(0, 0, W, H); }
+  const pop = POPS.find((p) => u >= p - 0.02 && u < p + 0.14); if (pop) { ctx.fillStyle = THEME === 'color' ? '#fff' : DEEP; ctx.fillRect(0, 0, W, H); }
   caption(ctx, u);
 }
 let PCV = null;
@@ -324,7 +333,7 @@ M.film({
   draw(ctx, u, t, IMG) { paint(ctx, u, IMG); },
   post(ctx, u, t) {
     const g = ctx.createRadialGradient(W / 2, H * 0.47, H * 0.45, W / 2, H * 0.47, W * 0.62);
-    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.4)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${THEME === 'color' ? 0.22 : 0.4})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     ctx.save(); ctx.globalAlpha = 0.05; ctx.globalCompositeOperation = 'overlay';
     ctx.fillStyle = ctx.createPattern(GRAIN[Math.floor(t * 24) % 4], 'repeat'); ctx.fillRect(0, 0, W, H); ctx.restore();
   },
