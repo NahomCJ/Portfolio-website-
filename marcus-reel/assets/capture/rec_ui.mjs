@@ -85,4 +85,23 @@ if (want('auto')) {
   for (let i = 0; i < 6; i++) { await page.waitForTimeout(120); await r.shot(page) }
   r.done(); await ctx.close()
 }
+if (want('leadscroll')) {
+  const { ctx, page } = await open('/marketing/leads'); const r = rec('leadscroll', [340, 490, 1000, 410])
+  await r.shot(page)
+  for (let i = 1; i <= 24; i++) { await page.evaluate((y) => { const m = document.querySelector('main.mx-main') || document.scrollingElement; m.scrollTo(0, y) }, i * 28); await page.waitForTimeout(60); await r.shot(page) }
+  r.done(); await ctx.close()
+}
+if (want('leadstatus')) {
+  const { ctx, page } = await open('/marketing/leads'); const r = rec('leadstatus', [352, 540, 976, 135])
+  const sel = page.locator('select[aria-label^="Status for"]').first(), notes = page.locator('input[aria-label^="Notes for"]').first()
+  await r.target(page, 'status', sel); await r.target(page, 'notes', notes); await r.shot(page)
+  await sel.selectOption('interested'); r.mark('interested'); await page.waitForTimeout(250); await r.shot(page)
+  await notes.click(); r.mark('notes'); await r.shot(page)
+  await typeRec(page, r, 'Owner Sam, call Tue 10am'); r.done(); await ctx.close()
+}
+if (want('leadcsv')) {
+  const { ctx, page } = await open('/marketing/leads'); const r = rec('leadcsv', [352, 495, 976, 50])
+  const b = page.getByRole('button', { name: 'Download CSV' }); await r.target(page, 'csv', b); await r.shot(page)
+  const bb = await b.boundingBox(); await page.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await page.waitForTimeout(200); await r.shot(page); r.done(); await ctx.close()
+}
 await b.close()

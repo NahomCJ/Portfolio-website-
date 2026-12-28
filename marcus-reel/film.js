@@ -14,7 +14,7 @@ import UIM from './assets/ui/index.js';
 const { W, H, E, prog, lerp, clamp, springU, SPRING, font, layout, text, bump } = M;
 const D = 'Display', UI = 'UI';
 const VIOLET = '#A98BF5', DEEP = '#6E1FD6';
-const VO = [[1, 4.8, "Every business has something worth seeing."], [10, 19.37, "But getting seen takes a brand, content, ads, and someone chasing every lead."], [21, 25.8, "That's a whole team. Most can't afford one."], [33, 35.4, "So we built Marcus."], [37, 39.19, "Drop in your website."], [42, 44.72, "Marcus learns your brand."], [48, 52.96, "Makes your UGC ads, and your launch film."], [56, 59.41, "Posts everywhere your customers are."], [63, 66.56, "Runs your ads, and keeps the winners."], [70, 72.53, "Finds you new customers."], [76, 80.38, "And keeps it all running, on autopilot."], [89, 92.1, "Marcus. Marketing, handled."]];
+const VO = [[1, 4.8, "Every business has something worth seeing."], [10, 19.37, "But getting seen takes a brand, content, ads, and someone chasing every lead."], [21, 25.8, "That's a whole team. Most can't afford one."], [32.3, 35.85, "Introducing Marcus Marketing."], [38, 40.19, "Drop in your website."], [42, 44.72, "Marcus learns your brand."], [48, 52.96, "Makes your UGC ads, and your launch film."], [56, 59.41, "Posts everywhere your customers are."], [63, 66.56, "Runs your ads, and keeps the winners."], [70, 76.99, "Finds you new customers. Their number, their website, and what to pitch."], [80, 84.38, "And keeps it all running, on autopilot."], [89, 92.1, "Marcus. Marketing, handled."]];
 
 // ---------------------------------------------------------------- image sequences (lazy, LRU)
 const SEQ = {
@@ -51,76 +51,83 @@ const SHOTS = [
   // ── act 1 (B&W, the breakdown): "Every business has something worth seeing."
   [0, 2, 'full', { seq: 'k_beans', bw: true }],
   [2, 3.5, 'box', { seq: 'k_serum', bw: true }],
-  [3.5, 5, 'box', { seq: 'k_flat', bw: true, w: 0.42 }],
+  [3.5, 5, 'box', { seq: 'k_flat', bw: true, w: 0.64 }],
   [5, 7, 'full', { seq: 'k_phone', bw: true }],
-  [7, 8.5, 'box', { seq: 'k_typing', bw: true, w: 0.36 }],
+  [7, 8.5, 'box', { seq: 'k_typing', bw: true, w: 0.62 }],
   [8.5, 10, 'black', {}],
   // "But getting seen takes a brand, content, ads, and someone chasing every lead."
   [10, 12.2, 'full', { seq: 'k_set', bw: true }],
-  [12.2, 13.5, 'obj', { seq: 'c_u2', bw: true, h: 0.6 }],
-  [13.5, 14.6, 'obj', { seq: 'k_creator', bw: true, h: 0.6 }],
-  [14.6, 15.6, 'box', { seq: 'k_chart', bw: true, w: 0.44 }],
+  [12.2, 13.5, 'obj', { seq: 'c_u2', bw: true, h: 0.9 }],
+  [13.5, 14.6, 'obj', { seq: 'k_creator', bw: true, h: 0.9 }],
+  [14.6, 15.6, 'box', { seq: 'k_chart', bw: true, w: 0.66 }],
   [15.6, 17.5, 'full', { seq: 'k_shake', bw: true }],
-  ...FACES.map((s, i) => [17.5 + i * 0.5, 18 + i * 0.5, 'box', { seq: s, bw: true, w: 0.34, off: 20 + i * 3 }]),   // ref 2's 0.25 s portrait run
+  ...FACES.map((s, i) => [17.5 + i * 0.5, 18 + i * 0.5, 'box', { seq: s, bw: true, w: 0.58, off: 20 + i * 3 }]),   // ref 2's 0.25 s portrait run
   [21.5, 23.3, 'full', { seq: 'k_team', bw: true }],          // "That's a whole team."
   [23.3, 28.5, 'alone', { seq: 'k_alone' }],                  // "Most can't afford one."
   [28.5, 32, 'until', {}],
   // ── the drop: colour, and the real product
-  [32, 35, 'logo', {}],                                       // "So we built Marcus."
-  [35, 36, 'ui', { ui: 'overview', fit: 0.5, push: 0.12 }],
+  [32, 36, 'logo', {}],                                       // "Introducing Marcus Marketing."
   [36, 40.7, 'ui', {                                         // "Drop in your website."
-    ui: 'composer', fit: 1.25,
+    ui: 'composer', fit: 1.6,
     f: (u) => (u < 36.15 ? 1 : u < 37.6 ? between(u, 36.15, 37.55, 2, 48) : u < 37.8 ? 49 : between(u, 37.8, 39.3, 50, 70)),
-    focus: (u) => [M.kf(u, [[36, 290], [37.6, 360], [39.3, 380], [40.1, 640]], E.inOutCubic), 79],
+    focus: (u) => [M.kf(u, [[36, 330], [37.6, 400], [39.3, 400], [40.1, 700]], E.inOutCubic), 79],
     beam: (u) => (u < 37.6 ? [26 + 7.1 * clamp((u - 36.15) / 1.4) * 47 + 14, 31] : u < 39.4 ? [196 + 7.2 * clamp((u - 37.8) / 1.5) * 21 + 12, 123] : null),
-    cursor: { from: [760, 190], to: 'send', t: [39.5, 40.3], click: 40.4 },
+    cursor: { from: [800, 190], to: 'send', t: [39.5, 40.3], click: 40.4 },
   }],
-  [40.7, 42.5, 'ui', { ui: 'thinking', fit: 0.92, f: (u) => between(u, 40.7, 42.4, 1, 11), focus: () => [576, 420] }],
-  [42.5, 43.5, 'ui', { ui: 'palette', fit: 1.05, push: 0.1 }],          // "Marcus learns your brand."
+  [40.7, 42.5, 'ui', { ui: 'thinking', fit: 1.25, f: (u) => between(u, 40.7, 42.4, 1, 11), focus: () => [520, 430] }],
+  [42.5, 43.5, 'ui', { ui: 'palette', fit: 1.45, push: 0.1, focus: () => [560, 58] }],          // "Marcus learns your brand."
   [43.5, 46.2, 'obj', { seq: 'c_brand', word: 'brand.', crisp: true }],
-  [46.2, 48, 'ui', { ui: 'boards', fit: 1.0, push: 0.12, focus: (u) => [M.kf(u, [[46.2, 700], [48, 820]]), 165] }],
-  [48, 49, 'ui', { ui: 'ugc', fit: 1.1, push: 0.1, focus: () => [520, 210] }],   // "Makes your UGC ads,"
+  [46.2, 48, 'ui', { ui: 'boards', fit: 1.4, push: 0.12, focus: (u) => [M.kf(u, [[46.2, 640], [48, 800]]), 165] }],
+  [48, 49, 'ui', { ui: 'ugc', fit: 1.5, push: 0.1, focus: () => [520, 210] }],   // "Makes your UGC ads,"
   [49, 51.25, 'tri', { seqs: ['c_u1', 'c_u2', 'c_u3'], word: 'ugc ads.' }],
-  [51.25, 52.5, 'ui', { ui: 'film', fit: 0.85, push: 0.1, focus: () => [520, 165] }], // "and your launch film."
+  [51.25, 52.5, 'ui', { ui: 'film', fit: 1.3, push: 0.1, focus: () => [560, 165] }], // "and your launch film."
   [52.5, 56, 'full', { seq: 'c_film', word: 'launch film.' }],
-  [56, 57.7, 'ui', { ui: 'posts', fit: 1.15, f: (u) => (u < 57.3 ? (u < 56.9 ? 0 : 1) : 2), focus: (u) => [M.kf(u, [[56, 480], [57.2, 820]]), 150],   // "Posts everywhere..."
+  [56, 57.7, 'ui', { ui: 'posts', fit: 1.5, f: (u) => (u < 57.3 ? (u < 56.9 ? 0 : 1) : 2), focus: (u) => [M.kf(u, [[56, 440], [57.2, 790]]), 150],   // "Posts everywhere..."
     cursor: { from: [700, 260], to: 'post', t: [56.4, 57.1], click: 57.35 } }],
   [57.7, 59, 'full', { seq: 'c_posts', word: 'posts.' }],
-  [59, 60.5, 'ui', { ui: 'posted', fit: 1.0, push: 0.1, focus: () => [420, 70] }],
+  [59, 60.5, 'ui', { ui: 'posted', fit: 1.45, push: 0.1, focus: () => [400, 70] }],
   [60.5, 63, 'obj', { seq: 'c_run', word: 'posts.', w0: 57.7, sub: 'instagram · tiktok · linkedin · youtube · x', crisp: true }],
-  [63, 64.6, 'ui', { ui: 'table', fit: 1.05, f: (u) => between(u, 63, 64.6, 1, 7.99), focus: () => [520, 200] }],   // "Runs your ads,"
-  [64.6, 65.6, 'ui', { ui: 'kpi', fit: 1.2, focus: (u) => [M.kf(u, [[64.6, 600], [65.6, 760]]), 60], cursor: { from: [520, 120], to: 'revenue', t: [64.7, 65.3] } }],
+  [63, 64.6, 'ui', { ui: 'table', fit: 1.5, f: (u) => between(u, 63, 64.6, 1, 7.99), focus: () => [470, 200] }],   // "Runs your ads,"
+  [64.6, 65.6, 'ui', { ui: 'kpi', fit: 1.6, focus: (u) => [M.kf(u, [[64.6, 620], [65.6, 740]]), 60], cursor: { from: [520, 120], to: 'revenue', t: [64.7, 65.3] } }],
   [65.6, 67, 'obj', { seq: 'c_ads', word: 'ads.' }],
-  [67, 68.5, 'ui', { ui: 'table', fit: 1.6, f: () => 1, focus: (u) => [M.kf(u, [[67, 880], [68.5, 940]]), 140] }],   // "...keeps the winners."
+  [67, 68.5, 'ui', { ui: 'table', fit: 1.9, f: () => 1, focus: (u) => [M.kf(u, [[67, 860], [68.5, 920]]), 140] }],   // "...keeps the winners."
   [68.5, 70, 'obj', { seq: 'c_ads2', word: 'ads.', w0: 65.6, sub: 'keeps the winners.' }],
-  [70, 72.4, 'ui', {                                          // "Finds you new customers."
-    ui: 'leads', fit: 1.25,
+  // ── Lead Finder: "Finds you new customers. Their number, their website, and what to pitch."
+  [70, 72.4, 'ui', {
+    ui: 'leads', fit: 1.6,
     f: (u) => (u < 70.15 ? 1 : u < 70.9 ? between(u, 70.15, 70.85, 2, 6) : u < 71.05 ? 7 : between(u, 71.05, 71.8, 8, 17)),
-    focus: (u) => [M.kf(u, [[70, 260], [71, 520], [71.9, 420]]), 110],
+    focus: (u) => [M.kf(u, [[70, 300], [71, 560], [71.85, 380]]), 110],
     beam: (u) => (u < 70.95 ? [40 + 7.5 * clamp((u - 70.15) / 0.7) * 5 + 12, 65] : u < 71.85 ? [418 + 7.5 * clamp((u - 71.05) / 0.75) * 10 + 12, 65] : null),
     cursor: { from: [300, 260], to: 'find', t: [71.85, 72.2], click: 72.3 },
   }],
-  [72.4, 74, 'ui', { ui: 'leadlist', fit: 1.1, f: (u) => (u < 72.95 ? between(u, 72.4, 72.95, 2, 8) : between(u, 72.95, 74, 9, 15)), focus: () => [488, 250] }],
-  [74, 76, 'full', { seq: 'c_leads', word: 'leads.', sub: 'find · email · follow up' }],
-  [76, 78, 'full', { seq: 'c_car', word: 'autopilot.' }],     // "And keeps it all running, on autopilot."
-  [78, 79.2, 'ui', { ui: 'when', fit: 1.15, push: 0.1, focus: () => [300, 120] }],
-  [79.2, 80.4, 'obj', { seq: 'c_auto', word: 'autopilot.', w0: 76 }],
-  [80.4, 84, 'ui', { ui: 'auto', fit: 2.0, f: (u) => (u < 81.4 ? 0 : between(u, 81.4, 81.9, 1, 6)), focus: (u) => [M.kf(u, [[80.4, 900], [81.6, 1000]]), 35],
-    cursor: { from: [880, 140], to: 'switch', t: [80.6, 81.3], click: 81.4 } }],
-  ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => [84 + i * 0.5, 84.5 + i * 0.5, 'flash', { seq: `m_${i}` }]),
+  [72.4, 73.4, 'ui', { ui: 'leadlist', fit: 1.5, f: (u) => (u < 72.85 ? between(u, 72.4, 72.85, 2, 8) : between(u, 72.85, 73.4, 9, 15)), focus: () => [470, 250] }],
+  [73.4, 76, 'ui', { ui: 'leadscroll', fit: 1.12, f: (u) => between(u, 73.4, 75.9, 0, 24), focus: () => [470, 205], push: 0.04 }],   // number · website · pitch
+  [76, 77.6, 'ui', { ui: 'leadstatus', fit: 1.3,                // mark one Interested, jot the call note
+    f: (u) => (u < 76.35 ? 0 : u < 76.65 ? 1 : u < 76.75 ? 2 : between(u, 76.75, 77.5, 3, 26)),
+    focus: (u) => [M.kf(u, [[76, 420], [76.5, 560], [77.5, 640]], E.inOutCubic), 67],
+    cursor: { from: [560, 120], to: 'status', t: [76, 76.3], click: 76.35 },
+    beam: (u) => (u > 76.75 && u < 77.55 ? [660 + 280 * clamp((u - 76.75) / 0.75), 87] : null) }],
+  [77.6, 80, 'full', { seq: 'c_leads', word: 'leads.', sub: 'number · website · what to pitch' }],
+  // ── Autopilot: "And keeps it all running, on autopilot."
+  [80, 81.6, 'full', { seq: 'c_car', word: 'autopilot.' }],
+  [81.6, 82.6, 'ui', { ui: 'when', fit: 1.5, push: 0.1, focus: () => [300, 120] }],
+  [82.6, 83.5, 'obj', { seq: 'c_auto', word: 'autopilot.', w0: 80 }],
+  [83.5, 86.5, 'ui', { ui: 'auto', fit: 2.4, f: (u) => (u < 84.5 ? 0 : between(u, 84.5, 85, 1, 6)), focus: (u) => [M.kf(u, [[83.5, 940], [84.7, 1010]]), 35],
+    cursor: { from: [900, 140], to: 'switch', t: [83.7, 84.4], click: 84.5 } }],
+  ...[0, 1, 2].map((i) => [86.5 + i * 0.5, 87 + i * 0.5, 'flash', { seq: `m_${[0, 2, 6][i]}` }]),
   [88, 100, 'end', {}],
 ];
-const POPS = [48, 63, 76];      // ref 1: a full-frame colour hit for two frames at the top of a section
+const POPS = [48, 63, 70, 80];      // ref 1: a full-frame colour hit for two frames at the top of a section
 const HITS = [
   ...[2, 3.5, 5, 7, 10, 12.2, 13.5, 14.6, 15.6, 21.5, 23.3].map((u) => [u, 'bw cut', 'click']),
   ...FACES.map((_, i) => [17.5 + i * 0.5, 'face', 'click']),
   [30.5, 'swell', 'swell'], [32, 'drop', 'impact'],
   [36.15, 'type prompt', 'type', { len: 0.7, n: 14 }], [37.8, 'type url', 'type', { len: 0.75, n: 12 }], [40.4, 'send', 'click'],
-  [57.35, 'post', 'click'], [70.15, 'type biz', 'type', { len: 0.35, n: 5 }], [71.05, 'type city', 'type', { len: 0.4, n: 8 }], [72.3, 'find', 'click'], [81.4, 'switch', 'click'],
-  ...[[43.5, 'brand'], [49, 'ugc'], [52.5, 'film'], [57.7, 'posts'], [65.6, 'ads'], [74, 'leads'], [76, 'autopilot']]
+  [57.35, 'post', 'click'], [70.15, 'type biz', 'type', { len: 0.35, n: 5 }], [71.05, 'type city', 'type', { len: 0.4, n: 8 }], [72.3, 'find', 'click'], [76.35, 'status', 'click'], [76.75, 'type note', 'type', { len: 0.75, n: 12 }], [84.5, 'switch', 'click'],
+  ...[[43.5, 'brand'], [49, 'ugc'], [52.5, 'film'], [57.7, 'posts'], [65.6, 'ads'], [77.6, 'leads'], [80, 'autopilot']]
     .flatMap(([u, l]) => [[u, l, 'thud'], [u + 0.1, l + ' word', 'type', { len: 0.4, n: 6 }]]),
-  ...[35, 40.7, 42.5, 46.2, 48, 51.25, 56, 59, 63, 64.6, 67, 70, 72.4, 78, 80.4].map((u) => [u, 'ui', 'whoosh', { len: 0.25, from: 2600, to: 900 }]),
-  ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => [84 + i * 0.5, 'flash', 'click']),
+  ...[40.7, 42.5, 46.2, 48, 51.25, 56, 59, 63, 64.6, 67, 70, 72.4, 73.4, 76, 81.6, 83.5].map((u) => [u, 'ui', 'whoosh', { len: 0.25, from: 2600, to: 900 }]),
+  ...[0, 1, 2].map((i) => [86.5 + i * 0.5, 'flash', 'click']),
   [88, 'end', 'thud'], [88.3, 'logo', 'bell', { pitch: 'F6' }],
 ];
 
@@ -177,19 +184,19 @@ function shotFull(ctx, u, [u0, u1], a) {
   }
 }
 function shotBox(ctx, u, [u0, u1], a) {
-  const k = springU(u, u0, SPRING.snappy), w = W * (a.w || 0.5) * lerp(1.04, 1, k), h = w * 9 / 16;
+  const k = springU(u, u0, SPRING.snappy), w = W * (a.w || 0.74) * lerp(1.04, 1, k), h = w * 9 / 16;
   cover(ctx, F(a.seq, fr(u, u0, a.off)), (W - w) / 2, H * 0.46 - h / 2, w, h, { zoom: Math.pow(1.08, prog(u, u0, u1)), bw: a.bw });
 }
 function shotObj(ctx, u, [u0, u1], a) {
   const k = springU(u, u0, SPRING.snappy);
-  const h = H * (a.h || 0.8) * lerp(1.05, 1, k), w = h * 9 / 16;
+  const h = H * (a.h || 0.9) * lerp(1.05, 1, k), w = h * 9 / 16;
   const cx = a.word ? W * 0.36 : W / 2, y = H * 0.46 - h / 2;
   cover(ctx, F(a.seq, fr(u, u0, a.off)), cx - w / 2, y, w, h, { zoom: Math.pow(1.06, prog(u, u0, u1)), bw: a.bw });
   if (!a.crisp) feather(ctx, cx - w / 2 - 1, y - 1, w + 2, h + 2, w * 0.16);
   if (a.word) { bigWord(ctx, u, a.word, a.w0 ?? u0, cx + w / 2 + 70, H * 0.49); if (a.sub) subLine(ctx, u, a.sub, u0 - 0.4, cx + w / 2 + 70, H * 0.49 + 62); }
 }
 function shotTri(ctx, u, [u0, u1], a) {
-  const h = H * 0.6, w = h * 9 / 16, gap = 24, x0 = W * 0.16;
+  const h = H * 0.8, w = h * 9 / 16, gap = 24, x0 = W * 0.06;
   a.seqs.forEach((s, i) => {
     const t0 = u0 + i * 0.5; if (u < t0) return;
     const k = springU(u, t0, SPRING.snappy);
@@ -199,7 +206,7 @@ function shotTri(ctx, u, [u0, u1], a) {
   bigWord(ctx, u, a.word, u0 + 1, x0 + 3 * w + 2 * gap + 70, H * 0.49);
 }
 function shotAlone(ctx, u, [u0, u1], a) {
-  const h = H * lerp(0.6, 0.42, E.outCubic(prog(u, u0, u1))), w = h * 9 / 16;
+  const h = H * lerp(0.86, 0.66, E.outCubic(prog(u, u0, u1))), w = h * 9 / 16;
   cover(ctx, F(a.seq, fr(u, u0)), (W - w) / 2, H * 0.46 - h / 2, w, h, { bw: true });
   feather(ctx, (W - w) / 2 - 1, H * 0.46 - h / 2 - 1, w + 2, h + 2, w * 0.24);
 }
@@ -207,14 +214,20 @@ function shotUntil(ctx, u, [u0]) {
   const k = springU(u, 29.5, SPRING.gentle); if (k <= 0) return;
   ctx.save(); ctx.globalAlpha = clamp(k) * (1 - prog(u, 31.5, 31.9)); text(ctx, 'until now.', W / 2, H * 0.5 + 10, font(30, 500, UI), '#fff', 'center', 0.4); ctx.restore();
 }
-function shotLogo(ctx, u, [u0, u1], a, IMG) {
+function shotLogo(ctx, u, [u0, u1], a, IMG) {        // "Introducing / Marcus Marketing."
   const k = springU(u, u0 - 0.08, SPRING.bouncy);
   const mw = W * 0.17, mh = mw * IMG.mark.height / IMG.mark.width;
-  const lift = springU(u, 33.9, SPRING.snappy) * 60;
+  const lift = springU(u, 33.95, SPRING.snappy) * 60;
   const z = lerp(1.4, 1, k) * Math.pow(1.04, prog(u, u0, u1));
+  const ti = springU(u, 32.3, SPRING.snappy);
+  if (ti > 0) { ctx.save(); ctx.globalAlpha = clamp(ti) * 0.75; text(ctx, 'introducing', W / 2, H * 0.46 - mh / 2 - 60 - lift + (1 - ti) * 12, font(30, 500, UI), '#fff', 'center', 2); ctx.restore(); }
   ctx.save(); ctx.translate(W / 2, H * 0.46 - lift); ctx.scale(z, z); ctx.globalAlpha = clamp(k * 1.5); ctx.drawImage(IMG.mark, -mw / 2, -mh / 2, mw, mh); ctx.restore();
-  const t = springU(u, 33.9, SPRING.snappy);
-  if (t > 0) { ctx.save(); ctx.globalAlpha = clamp(t); text(ctx, 'Marcus', W / 2, H * 0.46 + mh / 2 + 60 - lift + (1 - t) * 20, font(84, 700, D), '#fff', 'center', -2.5); ctx.restore(); }
+  const t = springU(u, 33.95, SPRING.snappy);
+  if (t > 0) {
+    const f = font(84, 700, D), y = H * 0.46 + mh / 2 + 70 - lift + (1 - t) * 20;
+    const w1 = layout(ctx, 'Marcus ', f, -2.5).width, w2 = layout(ctx, 'Marketing', f, -2.5).width, x = W / 2 - (w1 + w2) / 2;
+    ctx.save(); ctx.globalAlpha = clamp(t); text(ctx, 'Marcus', x, y, f, '#fff', 'left', -2.5); text(ctx, 'Marketing', x + w1, y, f, VIOLET, 'left', -2.5); ctx.restore();
+  }
   const f = bump(u, u0, 0.3); if (f > 0) { ctx.fillStyle = `rgba(255,255,255,${0.9 * f})`; ctx.fillRect(0, 0, W, H); }
 }
 // one real UI element, isolated on the black stage (ref 2)
@@ -244,17 +257,17 @@ function shotFlash(ctx, u, [u0, u1], a) {
 function shotEnd(ctx, u, [u0], a, IMG) {
   const out = 1 - prog(u, 96.3, 97.3);
   const card = (t0, t1, draw) => { if (u < t0 || u >= t1) return; const k = springU(u, t0, SPRING.gentle); ctx.save(); ctx.globalAlpha = clamp(k * 1.3) * out; draw(k); ctx.restore(); };
-  card(88, 90, (k) => { const mw = W * 0.09, mh = mw * IMG.mark.height / IMG.mark.width, s = lerp(1.12, 1, k);
+  card(88, 90, (k) => { const mw = W * 0.13, mh = mw * IMG.mark.height / IMG.mark.width, s = lerp(1.12, 1, k);
     ctx.translate(W / 2, H * 0.42); ctx.scale(s, s); ctx.drawImage(IMG.mark, -mw / 2, -mh / 2, mw, mh);
-    const t = springU(u, 88.95, SPRING.snappy); ctx.globalAlpha *= clamp(t); text(ctx, 'Marcus', 0, mh / 2 + 78 + (1 - t) * 14, font(64, 700, D), '#fff', 'center', -2); });
+    const t = springU(u, 88.95, SPRING.snappy); ctx.globalAlpha *= clamp(t); text(ctx, 'Marcus', 0, mh / 2 + 100 + (1 - t) * 14, font(92, 700, D), '#fff', 'center', -2); });
   card(90, 93.3, () => {
-    const line = 'Marketing, handled.', n = Math.round(line.length * clamp((u - 90.05) / 1.3)), f = font(46, 650, D);
-    const full = layout(ctx, line, f, -1).width, x = W / 2 - full / 2, y = H * 0.47;
-    text(ctx, line.slice(0, Math.min(n, 11)), x, y, f, '#fff', 'left', -1);
-    if (n > 11) text(ctx, line.slice(11, n), x + layout(ctx, 'Marketing, ', f, -1).width, y, f, VIOLET, 'left', -1);
+    const line = 'Marketing, handled.', n = Math.round(line.length * clamp((u - 90.05) / 1.3)), f = font(104, 700, D);
+    const full = layout(ctx, line, f, -3).width, x = W / 2 - full / 2, y = H * 0.47;
+    text(ctx, line.slice(0, Math.min(n, 11)), x, y, f, '#fff', 'left', -3);
+    if (n > 11) text(ctx, line.slice(11, n), x + layout(ctx, 'Marketing, ', f, -3).width, y, f, VIOLET, 'left', -3);
   });
-  card(93.3, 95.4, () => text(ctx, 'marcus-ai.co', W / 2, H * 0.47, font(34, 600, UI), '#fff', 'center', 1));
-  card(95.4, 100, (k) => { const mw = W * 0.045, mh = mw * IMG.mark.height / IMG.mark.width; ctx.drawImage(IMG.mark, W / 2 - mw / 2, H * 0.46 - mh / 2, mw, mh); });
+  card(93.3, 95.4, () => text(ctx, 'getmarcus.ai', W / 2, H * 0.47, font(80, 650, D), '#fff', 'center', -2));
+  card(95.4, 100, (k) => { const mw = W * 0.075, mh = mw * IMG.mark.height / IMG.mark.width; ctx.drawImage(IMG.mark, W / 2 - mw / 2, H * 0.46 - mh / 2, mw, mh); });
 }
 function shotBlack() {}
 
